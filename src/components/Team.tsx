@@ -1,0 +1,157 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import { people } from '@/data/people'
+import { team } from '@/data/site'
+import { Icon } from '@/lib/icons'
+import { Img } from '@/components/Img'
+import { Reveal } from '@/components/Reveal'
+import { SectionHeading } from '@/components/SectionHeading'
+import type { Person } from '@/data/types'
+import { cn } from '@/lib/utils'
+
+/**
+ * Sobre nosotros: el objetivo, la historia del nombre y el equipo entero a la
+ * vista. Sustituye al carrusel de una persona cada 15 s: con 4 integrantes
+ * escondía a 3, y el grupo crecerá a una docena.
+ *
+ * Las tarjetas van en filas que se centran: si la última no se llena, queda
+ * en el centro en vez de pegada a la izquierda. En escritorio se usan 3 o 4
+ * columnas según cuál deje la última fila más llena (ver `desktopColumns`),
+ * siempre con tarjetas del mismo tamaño. Basta con añadir gente a `people.ts`.
+ */
+export function Team() {
+  const { origin } = team
+  const columns = desktopColumns(people.length)
+
+  return (
+    <section id="equipo" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+      <Reveal>
+        <SectionHeading number={2} kicker={team.kicker} title={team.title} lead={team.intro} className="mb-12 max-w-3xl" />
+      </Reveal>
+
+      <ul
+        className={cn(
+          'mx-auto flex flex-wrap justify-center gap-4 sm:gap-6',
+          // Con 3 columnas la lista se estrecha para que las tarjetas midan lo mismo que con 4
+          columns === 3 && 'lg:max-w-[calc(75%_-_0.375rem)]',
+        )}
+      >
+        {people.map((person, i) => (
+          <li
+            key={person.slug}
+            className={cn(
+              'w-[calc(50%_-_0.5rem)] sm:w-[calc(50%_-_0.75rem)]',
+              columns === 3 ? 'lg:w-[calc((100%_-_3rem)/3)]' : 'lg:w-[calc((100%_-_4.5rem)/4)]',
+            )}
+          >
+            {/* Escalonado corto y con tope: con 12 tarjetas no debe hacerse eterno */}
+            <Reveal delay={Math.min(i, 4) * 0.05} className="h-full">
+              <PersonCard person={person} eager={i < 4} />
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+
+      {/* De dónde viene el nombre: antes llenaba la portada */}
+      <Reveal className="mt-20">
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
+          <div className="flex flex-col gap-4">
+            <h3 className="text-[28px] leading-9 font-bold">{origin.title}</h3>
+            <p className="text-ink-muted leading-relaxed font-light">
+              {origin.before}
+              <a
+                href={origin.link.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="text-accent-ink decoration-accent-ink/40 hover:decoration-accent-ink rounded-sm underline underline-offset-4 transition-[text-decoration-color] duration-(--ccp-dur-1)"
+              >
+                {origin.link.label}
+              </a>
+              {origin.after}
+            </p>
+            <p className="text-ink-muted leading-relaxed font-light">{origin.closing}</p>
+          </div>
+
+          <blockquote className="surface relative p-8 text-lg leading-relaxed shadow-md">
+            <Icon name="coffee" size={28} className="text-accent-ink mb-4" />
+            {origin.anecdote}
+          </blockquote>
+        </div>
+      </Reveal>
+    </section>
+  )
+}
+
+/**
+ * Columnas en escritorio: 4 salvo que 3 dejen la última fila más llena.
+ * 5 → 3 + 2, 6 → 3 + 3, 7 → 4 + 3, 9 → 3 × 3, 10 → 4 + 4 + 2, 12 → 4 × 3.
+ */
+function desktopColumns(count: number): 3 | 4 {
+  const fill = (cols: number) => (count % cols === 0 ? 1 : (count % cols) / cols)
+  return count > 4 && fill(3) > fill(4) ? 3 : 4
+}
+
+/**
+ * Tarjeta de integrante. Si tiene CV propio, toda la tarjeta enlaza a él (el
+ * enlace del nombre se estira con ::after); las redes quedan por encima.
+ */
+function PersonCard({ person, eager }: { person: Person; eager: boolean }) {
+  return (
+    <article className="lift-card surface group flex h-full flex-col overflow-hidden">
+      <Img
+        src={person.avatar}
+        alt=""
+        width={598}
+        height={795}
+        loading={eager ? 'eager' : 'lazy'}
+        className="zoom-media object-top"
+        frameClassName="aspect-4/5 rounded-none"
+      />
+
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+        <div className="flex flex-col gap-1">
+          <h3 className="text-lg leading-6 font-bold sm:text-xl sm:leading-7">
+            {person.hasPage ? (
+              <Link
+                to={`/${person.slug}`}
+                className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-[inherit] after:content-['']"
+              >
+                {person.shortName}
+              </Link>
+            ) : (
+              person.shortName
+            )}
+          </h3>
+          <p className="text-ink-muted text-sm leading-5 font-medium">{person.role}</p>
+        </div>
+
+        {/* Sin recorte: la rejilla iguala la altura de las tarjetas de cada fila */}
+        <p className="text-ink-muted hidden text-sm leading-relaxed font-light sm:block">{person.bio}</p>
+
+        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+          <div className="relative z-10 flex gap-1">
+            {person.social.map((social) => (
+              <a
+                key={social.url}
+                href={social.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`${person.shortName} en ${social.label}`}
+                className="text-ink-muted hover:text-accent-ink hover:bg-bg-300 grid size-9 place-items-center rounded-full transition-colors duration-(--ccp-dur-1)"
+              >
+                <Icon name={social.icon} size={17} />
+              </a>
+            ))}
+          </div>
+
+          {person.hasPage ? (
+            <span aria-hidden className="text-accent-ink flex items-center gap-1 text-sm font-medium">
+              <span className="hidden sm:inline">CV</span>
+              <ArrowRight className="size-4 transition-transform duration-(--ccp-dur-1) group-hover:translate-x-0.5" />
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  )
+}

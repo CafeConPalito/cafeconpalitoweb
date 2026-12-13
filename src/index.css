@@ -1,0 +1,449 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------
+   Café Con Palito — sistema de diseño
+   Fuente de verdad: el design system «Café Con Palito» (tokens.json).
+   Tema oscuro, que es el principal: navy, blanco roto y mostaza.
+
+   - Los tokens del sistema (--bg-100, --ink, --accent...) se declaran
+     tal cual en :root; los de shadcn (--primary, --card...) se mapean
+     encima para que los primitivos de ui/ hereden la marca.
+   - El acento es escaso: mostaza para UNA acción principal por
+     pantalla, datos destacados y subrayados. Sobre mostaza, navy.
+   - Sin degradados ni cristal: superficies planas, bordes finos y
+     sombras suaves teñidas de navy.
+   --------------------------------------------------------------- */
+
+@theme inline {
+    --font-sans: 'Ubuntu', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Ubuntu', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Ubuntu Mono', ui-monospace, monospace;
+
+    /* Tokens del sistema, como utilidades: bg-bg-200, text-ink-muted, text-accent-ink... */
+    --color-navy: var(--navy);
+    --color-cream: var(--cream);
+    --color-mustard: var(--mustard);
+    --color-bg-100: var(--bg-100);
+    --color-bg-200: var(--bg-200);
+    --color-bg-300: var(--bg-300);
+    --color-bg-raised: var(--bg-raised);
+    --color-skeleton: var(--skeleton);
+    --color-border-strong: var(--border-strong);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-accent-hover: var(--accent-hover);
+    --color-on-accent: var(--on-accent);
+    --color-accent-ink: var(--accent-ink);
+    --color-focus: var(--focus);
+    --color-success: var(--success);
+    --color-danger: var(--danger);
+
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    /* Radios del sistema: 4 (sm) · 8 (md, controles y tarjetas) · 16 (lg, paneles) · píldora */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 8px;
+    --radius-xl: 16px;
+    --radius-2xl: 16px;
+    --radius-3xl: 16px;
+    --radius-4xl: 999px;
+
+    /* Sombras teñidas de navy, cinco niveles */
+    --shadow-xs: var(--ccp-shadow-xs);
+    --shadow-sm: var(--ccp-shadow-sm);
+    --shadow-md: var(--ccp-shadow-md);
+    --shadow-lg: var(--ccp-shadow-lg);
+    --shadow-xl: var(--ccp-shadow-xl);
+
+    /* Movimiento */
+    --ease-ccp: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-ccp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root,
+.dark {
+    color-scheme: dark;
+
+    /* Marca, constantes */
+    --navy: #142545;
+    --cream: #f4efe4;
+    --mustard: #e3a82b;
+
+    /* Semánticos (tema oscuro) */
+    --bg-100: #142545;
+    --bg-200: #1c3157;
+    --bg-300: #243c68;
+    --bg-raised: #243c68;
+    --skeleton: #243c68;
+    --border: #2e4570;
+    --border-strong: #7686a6;
+    --ink: #f4efe4;
+    --ink-muted: #aeb4c2;
+    --accent: #e3a82b;
+    --accent-hover: #efbd4f;
+    --on-accent: #142545;
+    --accent-ink: #e3a82b;
+    --focus: #e3a82b;
+    --success: #6cc08b;
+    --danger: #ee877c;
+
+    --ccp-shadow-xs: 0 1px 2px rgba(5, 12, 28, 0.3), 0 1px 3px rgba(5, 12, 28, 0.2);
+    --ccp-shadow-sm: 0 2px 6px rgba(5, 12, 28, 0.35), 0 1px 2px rgba(5, 12, 28, 0.3);
+    --ccp-shadow-md: 0 12px 32px rgba(5, 12, 28, 0.5), 0 2px 6px rgba(5, 12, 28, 0.3);
+    --ccp-shadow-lg: 0 18px 44px rgba(5, 12, 28, 0.55), 0 4px 10px rgba(5, 12, 28, 0.35);
+    --ccp-shadow-xl: 0 28px 56px rgba(5, 12, 28, 0.6), 0 8px 16px rgba(5, 12, 28, 0.4);
+
+    --ccp-skel-hi: rgba(244, 239, 228, 0.09);
+    --ccp-overlay: rgba(8, 16, 33, 0.66);
+
+    --ccp-dur-1: 120ms;
+    --ccp-dur-2: 200ms;
+    --ccp-dur-3: 320ms;
+
+    /* shadcn, mapeado sobre el sistema. Ojo: aquí --accent es la mostaza;
+       el hover sutil de los primitivos usa --muted. */
+    --background: var(--bg-100);
+    --foreground: var(--ink);
+    --card: var(--bg-200);
+    --card-foreground: var(--ink);
+    --popover: var(--bg-200);
+    --popover-foreground: var(--ink);
+    --primary: var(--accent);
+    --primary-foreground: var(--on-accent);
+    --secondary: var(--bg-300);
+    --secondary-foreground: var(--ink);
+    --muted: var(--bg-300);
+    --muted-foreground: var(--ink-muted);
+    --accent-foreground: var(--on-accent);
+    --destructive: var(--danger);
+    --input: var(--border-strong);
+    --ring: var(--focus);
+    --radius: 8px;
+
+    --sidebar: var(--bg-200);
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--accent);
+    --sidebar-primary-foreground: var(--on-accent);
+    --sidebar-accent: var(--bg-300);
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--focus);
+}
+
+/*
+ * Banda clara: la sección se pinta en blanco roto con texto navy. Redefine
+ * los tokens semánticos en el propio elemento, así que todo lo que lleva
+ * dentro (tarjetas, badges, botones) cambia de tema sin tocar su código.
+ * Se alterna con el navy para dar ritmo a la página.
+ * Sobre crema, la mostaza no llega a contraste AA como texto: `accent-ink`
+ * pasa a un ocre oscuro; los rellenos mostaza (`accent`) se mantienen.
+ */
+.theme-cream {
+    color-scheme: light;
+
+    --bg-100: #f4efe4;
+    --bg-200: #ebe3d2;
+    --bg-300: #e1d7c2;
+    --bg-raised: #fbf8f1;
+    --skeleton: #e1d7c2;
+    --border: #d8cdb6;
+    --border-strong: #8d8a85;
+    --ink: #142545;
+    --ink-muted: #4b5873;
+    --accent-ink: #8a5d06;
+    --focus: #8a5d06;
+
+    --ccp-shadow-xs: 0 1px 2px rgba(20, 37, 69, 0.08), 0 1px 3px rgba(20, 37, 69, 0.06);
+    --ccp-shadow-sm: 0 2px 6px rgba(20, 37, 69, 0.1), 0 1px 2px rgba(20, 37, 69, 0.08);
+    --ccp-shadow-md: 0 12px 32px rgba(20, 37, 69, 0.14), 0 2px 6px rgba(20, 37, 69, 0.08);
+    --ccp-shadow-lg: 0 18px 44px rgba(20, 37, 69, 0.18), 0 4px 10px rgba(20, 37, 69, 0.1);
+    --ccp-shadow-xl: 0 28px 56px rgba(20, 37, 69, 0.22), 0 8px 16px rgba(20, 37, 69, 0.12);
+    --ccp-skel-hi: rgba(255, 255, 255, 0.5);
+
+    /* Los alias de shadcn se resuelven donde se declaran: hay que repetirlos */
+    --background: var(--bg-100);
+    --foreground: var(--ink);
+    --card: var(--bg-200);
+    --card-foreground: var(--ink);
+    --popover: var(--bg-200);
+    --popover-foreground: var(--ink);
+    --secondary: var(--bg-300);
+    --secondary-foreground: var(--ink);
+    --muted: var(--bg-300);
+    --muted-foreground: var(--ink-muted);
+    --input: var(--border-strong);
+    --ring: var(--focus);
+
+    background-color: var(--bg-100);
+    color: var(--ink);
+}
+
+.theme-cream ::selection {
+    background: rgba(227, 168, 43, 0.4);
+    color: var(--navy);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html {
+        @apply font-sans;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased;
+        min-height: 100dvh;
+    }
+
+    h1, h2, h3, h4, h5 {
+        @apply tracking-tight;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    a,
+    button,
+    [role='button'] {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Foco del sistema: anillo de 2px en mostaza, solo con teclado */
+    :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+    }
+
+    /* Las secciones reciben el foco al navegar a ellas (para lectores de
+       pantalla y teclado); no hace falta dibujar un anillo alrededor de todo. */
+    main[tabindex='-1']:focus-visible,
+    section[tabindex='-1']:focus-visible {
+        outline: none;
+    }
+
+    /* Compensa el navbar fijo al saltar a una sección con # */
+    :target,
+    section[id] {
+        scroll-margin-top: 5.5rem;
+    }
+
+    ::selection {
+        background: rgba(227, 168, 43, 0.35);
+        color: var(--cream);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+/* Superficie plana del sistema: bg-200, borde fino, radio de panel y sombra en reposo */
+@utility surface {
+    background-color: var(--bg-200);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--ccp-shadow-xs);
+}
+
+/* Etiqueta / overline: estilo `caption` del sistema */
+@utility caption {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+@layer components {
+    /*
+     * Elevación al pasar el ratón. Nunca se transiciona box-shadow: la sombra
+     * de hover vive en ::before y solo se anima su opacidad; el elemento sube
+     * con transform y «baja» al pulsar.
+     */
+    .lift {
+        position: relative;
+        isolation: isolate;
+        transition:
+            transform var(--ccp-dur-1) var(--ease-ccp),
+            background-color var(--ccp-dur-1) var(--ease-ccp),
+            border-color var(--ccp-dur-1) var(--ease-ccp),
+            color var(--ccp-dur-1) var(--ease-ccp);
+    }
+    .lift::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        z-index: -1;
+        border-radius: inherit;
+        box-shadow: var(--ccp-shadow-sm);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--ccp-dur-1) var(--ease-ccp);
+    }
+    @media (hover: hover) {
+        .lift:hover {
+            transform: translateY(-1px);
+        }
+        .lift:hover::before {
+            opacity: 1;
+        }
+    }
+    .lift:active {
+        transform: scale(0.97);
+    }
+    .lift:active::before {
+        opacity: 0;
+    }
+
+    /* Skeleton: base `skeleton` con un brillo que la recorre (1,4 s) */
+    .skel {
+        position: relative;
+        overflow: hidden;
+        background-color: var(--skeleton);
+    }
+    .skel::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, var(--ccp-skel-hi), transparent);
+        transform: translateX(-100%);
+        animation: ccp-shimmer 1400ms ease-in-out infinite;
+    }
+    .skel[data-loaded]::after {
+        content: none;
+    }
+
+    /* La imagen entra con un fundido cuando termina de descargar */
+    .fade-img {
+        opacity: 0;
+        transition: opacity var(--ccp-dur-3) var(--ease-ccp);
+    }
+    .fade-img[data-loaded] {
+        opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lift,
+        .lift::before,
+        .fade-img {
+            transition: none;
+        }
+        .lift:hover,
+        .lift:active {
+            transform: none;
+        }
+        .skel::after {
+            animation: none;
+        }
+    }
+}
+
+/* Fuera de @layer a propósito: el hover de la tarjeta tiene que ganar a las
+   utilidades de color (bg-*, border-*) que lleve el elemento. */
+/*
+ * Tarjeta enlazada: al pasar el ratón sube 3 px, aclara la superficie a
+ * `bg-raised` (en oscuro la elevación se ve en el color) y gana shadow-md.
+ * Las imágenes marcadas con .zoom-media hacen un zoom suave a la vez.
+ */
+.lift-card {
+    position: relative;
+    isolation: isolate;
+    transition:
+        transform var(--ccp-dur-3) var(--ease-ccp),
+        background-color var(--ccp-dur-2) var(--ease-ccp),
+        border-color var(--ccp-dur-2) var(--ease-ccp);
+}
+.lift-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--ccp-shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ccp-dur-3) var(--ease-ccp);
+}
+.lift-card .zoom-media {
+    /* Mantiene también el fundido de .fade-img */
+    transition:
+        transform 600ms var(--ease-ccp),
+        opacity var(--ccp-dur-3) var(--ease-ccp);
+}
+@media (hover: hover) {
+    .lift-card:hover {
+        transform: translateY(-3px);
+        background-color: var(--bg-raised);
+        border-color: var(--border-strong);
+    }
+    .lift-card:hover::before {
+        opacity: 1;
+    }
+    .lift-card:hover .zoom-media {
+        transform: scale(1.04);
+    }
+}
+.lift-card:has(:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lift-card,
+    .lift-card::before,
+    .lift-card .zoom-media {
+        transition: none;
+    }
+    .lift-card:hover,
+    .lift-card:hover .zoom-media {
+        transform: none;
+    }
+}
+
+@keyframes ccp-shimmer {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
