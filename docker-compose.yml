@@ -1,0 +1,24 @@
+# Web Café con Palito en el VPS, detrás de Nginx Proxy Manager, que ya corre en
+# el host y pone el HTTPS. No publica puertos: NPM llega al contenedor por su
+# nombre (cafeconpalitoweb:80) a través de la red compartida del proxy.
+#
+# Primera vez:
+#   git clone https://github.com/CafeConPalito/cafeconpalitoweb.git && cd cafeconpalitoweb
+#   docker compose up -d --build
+#   En NPM: Proxy Host cafeconpalito.com (y www) → cafeconpalitoweb : 80,
+#   con certificado Let's Encrypt y Force SSL.
+#
+# Actualizar: git pull && docker compose up -d --build
+
+services:
+  web:
+    build: .
+    container_name: cafeconpalitoweb
+    restart: unless-stopped
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: ngnixproxymanager
+    external: true
