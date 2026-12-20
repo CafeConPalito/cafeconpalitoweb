@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T00:00:00Z",
+  "title": "Design System: Café Con Palito",
+  "extensions": {
+    "colorMeta": {
+      "mustard": { "role": "primary", "displayName": "Mostaza de Palito", "canonical": "#e3a82b", "tonalRamp": ["#3d2a05", "#5c3f08", "#8a5d06", "#b5800f", "#e3a82b", "#efbd4f", "#f5d58e", "#fbeecf"] },
+      "navy": { "role": "neutral", "displayName": "Navy de Noche", "canonical": "#142545", "tonalRamp": ["#0b1630", "#142545", "#1c3157", "#243c68", "#2e4570", "#4b5873", "#7686a6", "#d9deea"] },
+      "cream": { "role": "neutral", "displayName": "Blanco Espuma", "canonical": "#f4efe4", "tonalRamp": ["#3a3527", "#6b6352", "#8d8a85", "#d8cdb6", "#e1d7c2", "#ebe3d2", "#f4efe4", "#fbf8f1"] },
+      "ink-muted": { "role": "neutral", "displayName": "Gris Azulado", "canonical": "#aeb4c2" },
+      "ochre-ink": { "role": "primary", "displayName": "Ocre Tinta", "canonical": "#8a5d06" },
+      "success": { "role": "status", "displayName": "Éxito", "canonical": "#6cc08b" },
+      "danger": { "role": "status", "displayName": "Error", "canonical": "#ee877c" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo el titular de la portada." },
+      "headline": { "displayName": "Headline", "purpose": "Titulares de sección (h2)." },
+      "title": { "displayName": "Title", "purpose": "Nombres de proyecto y subtítulos de sección." },
+      "lead": { "displayName": "Lead", "purpose": "Entradillas en ink-muted, peso 300." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido." },
+      "label": { "displayName": "Caption", "purpose": "Overlines y kickers en mayúsculas." },
+      "mono": { "displayName": "Mono", "purpose": "Fragmentos técnicos." }
+    },
+    "shadows": [
+      { "name": "xs", "value": "0 1px 2px rgba(5,12,28,0.3), 0 1px 3px rgba(5,12,28,0.2)", "purpose": "Superficies en reposo y botón primario." },
+      { "name": "sm", "value": "0 2px 6px rgba(5,12,28,0.35), 0 1px 2px rgba(5,12,28,0.3)", "purpose": "Hover de botones (.lift)." },
+      { "name": "md", "value": "0 12px 32px rgba(5,12,28,0.5), 0 2px 6px rgba(5,12,28,0.3)", "purpose": "Hover de tarjetas enlazadas (.lift-card)." },
+      { "name": "lg", "value": "0 18px 44px rgba(5,12,28,0.55), 0 4px 10px rgba(5,12,28,0.35)", "purpose": "Capas flotantes." },
+      { "name": "xl", "value": "0 28px 56px rgba(5,12,28,0.6), 0 8px 16px rgba(5,12,28,0.4)", "purpose": "Capas flotantes." }
+    ],
+    "motion": [
+      { "name": "ease-ccp", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Curva estándar." },
+      { "name": "ease-ccp-spring", "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "purpose": "Rebote del logo." },
+      { "name": "dur-1", "value": "120ms", "purpose": "Hover de controles." },
+      { "name": "dur-2", "value": "200ms", "purpose": "Cambios de color de tarjeta." },
+      { "name": "dur-3", "value": "320ms", "purpose": "Elevación de tarjeta y fundido de imagen." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal; una por pantalla.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Contáctanos</button>",
+      "css": ".ds-btn{font-family:Ubuntu,system-ui,sans-serif;font-weight:500;font-size:16px;height:44px;padding:0 16px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:transform 120ms cubic-bezier(.2,.8,.2,1),background-color 120ms cubic-bezier(.2,.8,.2,1),color 120ms,border-color 120ms}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #e3a82b;outline-offset:2px}.ds-btn-primary{background:#e3a82b;color:#142545;box-shadow:0 1px 2px rgba(5,12,28,.3),0 1px 3px rgba(5,12,28,.2)}.ds-btn-primary:hover{background:#efbd4f}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria con contorno.",
+      "html": "<button class=\"ds-btn2\">Conoce al equipo</button>",
+      "css": ".ds-btn2{font-family:Ubuntu,system-ui,sans-serif;font-weight:500;font-size:16px;height:44px;padding:0 16px;border-radius:999px;background:transparent;color:#f4efe4;border:2px solid #7686a6;cursor:pointer;transition:transform 120ms cubic-bezier(.2,.8,.2,1),color 120ms,border-color 120ms}.ds-btn2:hover{transform:translateY(-1px);color:#e3a82b;border-color:#e3a82b}.ds-btn2:active{transform:scale(.97)}.ds-btn2:focus-visible{outline:2px solid #e3a82b;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción terciaria, solo texto.",
+      "html": "<button class=\"ds-ghost\">Ver más</button>",
+      "css": ".ds-ghost{font-family:Ubuntu,system-ui,sans-serif;font-weight:500;font-size:16px;height:44px;padding:0 16px;border-radius:8px;border:2px solid transparent;background:transparent;color:#aeb4c2;cursor:pointer;transition:background-color 120ms,color 120ms}.ds-ghost:hover{background:#243c68;color:#e3a82b}.ds-ghost:active{transform:scale(.97)}.ds-ghost:focus-visible{outline:2px solid #e3a82b;outline-offset:2px}"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "description": "Overline numerado, titular h2 y subrayado mostaza.",
+      "html": "<div class=\"ds-sh\"><span class=\"ds-sh-k\"><span class=\"ds-sh-n\">02</span><span class=\"ds-sh-r\"></span>Sobre nosotros</span><h2 class=\"ds-sh-t\">El equipo</h2><span class=\"ds-sh-u\"></span></div>",
+      "css": ".ds-sh{display:flex;flex-direction:column;gap:12px;font-family:Ubuntu,system-ui,sans-serif;background:#142545;color:#f4efe4;padding:24px}.ds-sh-k{display:flex;align-items:center;gap:12px;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:#aeb4c2}.ds-sh-n{color:#e3a82b}.ds-sh-r{width:24px;height:1px;background:#7686a6}.ds-sh-t{margin:0;font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.5px}.ds-sh-u{width:48px;height:4px;border-radius:999px;background:#e3a82b}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Tarjeta enlazada sobre banda crema; sube 3px al pasar el ratón.",
+      "html": "<article class=\"ds-pc\"><h3 class=\"ds-pc-t\">Acortador de URLs</h3><p class=\"ds-pc-d\">Proyecto del equipo, de la toma de requisitos al despliegue.</p><span class=\"ds-badge\">FastAPI</span></article>",
+      "css": ".ds-pc{font-family:Ubuntu,system-ui,sans-serif;background:#f4efe4;color:#142545;border:1px solid #d8cdb6;border-radius:16px;padding:32px;box-shadow:0 1px 2px rgba(20,37,69,.08),0 1px 3px rgba(20,37,69,.06);transition:transform 320ms cubic-bezier(.2,.8,.2,1),background-color 200ms,border-color 200ms,box-shadow 320ms}.ds-pc:hover{transform:translateY(-3px);background:#fbf8f1;border-color:#8d8a85;box-shadow:0 12px 32px rgba(20,37,69,.14),0 2px 6px rgba(20,37,69,.08)}.ds-pc:focus-within{outline:2px solid #8a5d06;outline-offset:2px}.ds-pc-t{margin:0 0 12px;font-size:28px;line-height:36px;font-weight:700}.ds-pc-d{margin:0 0 16px;color:#4b5873;line-height:1.625}.ds-badge{display:inline-flex;align-items:center;height:20px;padding:2px 8px;border-radius:4px;border:1px solid #8d8a85;font-size:12px;font-weight:500}"
+    },
+    {
+      "name": "Surface",
+      "kind": "card",
+      "refersTo": "surface",
+      "description": "Panel plano del sistema sobre navy.",
+      "html": "<div class=\"ds-surface\">Panel con borde fino y sombra en reposo.</div>",
+      "css": ".ds-surface{font-family:Ubuntu,system-ui,sans-serif;background:#1c3157;color:#f4efe4;border:1px solid #2e4570;border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(5,12,28,.3),0 1px 3px rgba(5,12,28,.2)}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Etiqueta pequeña para lecciones y tecnologías.",
+      "html": "<span class=\"ds-chip\">Docker</span>",
+      "css": ".ds-chip{font-family:Ubuntu,system-ui,sans-serif;display:inline-flex;align-items:center;height:20px;padding:2px 8px;border-radius:4px;background:#243c68;color:#f4efe4;border:1px solid #2e4570;font-size:12px;font-weight:500}"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "description": "Enlace de navegación con indicador mostaza bajo el activo.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-a\" aria-current=\"true\" href=\"#\">Inicio</a><a class=\"ds-nav-a\" href=\"#\">Equipo</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;background:#142545;padding:12px;font-family:Ubuntu,system-ui,sans-serif}.ds-nav-a{position:relative;padding:8px 12px;border-radius:8px;color:#aeb4c2;text-decoration:none;font-size:14px;font-weight:500;transition:color 120ms}.ds-nav-a:hover,.ds-nav-a[aria-current]{color:#f4efe4}.ds-nav-a[aria-current]::after{content:'';position:absolute;left:12px;right:12px;bottom:-2px;height:2px;border-radius:999px;background:#e3a82b}.ds-nav-a:focus-visible{outline:2px solid #e3a82b;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Cafetería del Instituto",
+    "overview": "La web es la mesa del bar del instituto a última hora de la tarde. Hay un navy profundo como fondo, un blanco roto del color de la espuma y un único palito mostaza que, como en la broma de la máquina, solo aparece en el momento especial. Todo es plano y tranquilo. La profundidad sale del color de las superficies y de sombras suaves teñidas de navy, no de degradados ni de cristal.\n\nUbuntu, en una escala amplia, da una voz cercana y algo técnica: titulares en negrita muy grandes y textos en peso ligero (300) que no compiten con ellos. La página alterna bandas navy y bandas crema para marcar el ritmo, igual que se alternan la taza y el plato. La identidad la cuentan los objetos de la historia (la taza, el palito y la foto de la máquina), no la decoración genérica.\n\nLa web no puede parecer nunca una agencia ni un SaaS corporativo: nada de degradados, cristal ni métricas de venta. Tampoco una plantilla genérica de IA, con hero centrado, tarjetas clónicas o morados neón, ni un portfolio «hacker» oscuro con verde terminal o efectos glitch.",
+    "keyCharacteristics": [
+      "Tema oscuro navy como base, con bandas crema (`.theme-cream`) alternas.",
+      "Un solo acento, mostaza, que se usa con mucha mesura.",
+      "Superficies planas con bordes finos y sombras teñidas de navy.",
+      "Ubuntu: titulares en negrita con tracking negativo y textos en 300.",
+      "Movimiento corto y suave (120–320 ms) que respeta `prefers-reduced-motion`."
+    ],
+    "rules": [
+      { "name": "The One Palito Rule", "body": "Solo hay un botón mostaza por pantalla. La portada tiene «Contáctanos», y el del navbar no aparece hasta haberla dejado atrás.", "section": "colors" },
+      { "name": "The Ochre on Cream Rule", "body": "Sobre crema, la mostaza no llega a contraste AA como texto. Ahí el texto y el foco de acento usan el ocre (#8a5d06); los rellenos mostaza se mantienen.", "section": "colors" },
+      { "name": "The Never Animate Shadows Rule", "body": "No se transiciona `box-shadow`. La sombra de hover vive en un `::before` y solo se anima su opacidad. El elemento sube con `transform`: 1px en los botones y 3px en las tarjetas. Al pulsar, se encoge a 0.97.", "section": "elevation" },
+      { "name": "The No Gradients, No Glass Rule", "body": "No hay degradados de fondo ni `backdrop-filter` decorativo. La profundidad sale de las capas planas desplazadas, como la taza de la portada que se apoya sobre otra taza plana.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do reservar la mostaza (#e3a82b) para una acción principal por pantalla, los subrayados de sección, el foco y los datos destacados.",
+      "Do usar el ocre (#8a5d06) para texto y foco de acento dentro de `.theme-cream`.",
+      "Do alternar bandas navy y crema a todo el ancho para dar ritmo.",
+      "Do teñir de navy todas las sombras y animar solo `transform` y `opacity`, en 120/200/320ms con `cubic-bezier(0.2, 0.8, 0.2, 1)`.",
+      "Do desactivar parallax, lift y shimmer con `prefers-reduced-motion`.",
+      "Do contar la identidad con los objetos de la historia: la taza, el palito y la máquina de café.",
+      "Do diseñar el equipo como rejilla que escala a ~12 personas."
+    ],
+    "donts": [
+      "Don't usar degradados, cristal ni `backdrop-filter` decorativo, ni el look de agencia o SaaS corporativo.",
+      "Don't caer en la plantilla genérica de IA: hero centrado de manual, tarjetas clónicas sin jerarquía, morados o azules neón.",
+      "Don't convertir la web en un portfolio «hacker»: nada de verde terminal, glitch ni estética de consola.",
+      "Don't poner dos botones mostaza en la misma pantalla ni usar mostaza como texto sobre crema.",
+      "Don't usar sombras negras puras ni transicionar `box-shadow`.",
+      "Don't usar carruseles de una persona cada vez para el equipo."
+    ]
+  }
+}
