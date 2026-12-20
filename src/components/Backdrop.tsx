@@ -33,7 +33,7 @@ const SHAPES: Shape[] = [
   // Equipo
   { kind: 'cup', className: 'top-[16%] left-[-12rem] h-[30rem] w-[24rem]', speed: -0.06 },
   { kind: 'stick', className: 'top-[24%] right-[6%] h-[22rem] w-7', speed: -0.14 },
-  // Proyectos y agradecimientos
+  // Proyectos y cierre
   { kind: 'cup-outline', className: 'top-[48%] right-[-16rem] h-[40rem] w-[32rem]', speed: 0.1 },
   { kind: 'dots', className: 'top-[66%] left-[2%] h-64 w-72', speed: -0.04 },
   { kind: 'cup', className: 'top-[82%] right-[-8rem] h-[26rem] w-[21rem]', speed: -0.05 },

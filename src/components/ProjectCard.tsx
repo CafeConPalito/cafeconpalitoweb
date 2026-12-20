@@ -22,11 +22,10 @@ type Props = {
  */
 export function ProjectCard({ project, flipped = false }: Props) {
   return (
-    // Toda la tarjeta enlaza al repositorio: el enlace del título se estira con
-    // ::after sobre la tarjeta (sigue funcionando Cmd/Ctrl+clic).
-    <article className="lift-card bg-bg-100 border-border grid rounded-2xl border shadow-xs gap-6 p-4 sm:p-6 lg:grid-cols-2 lg:gap-8 lg:p-8">
+    // Solo enlazan el título y el botón de GitHub: con «Leer más», el equipo y las
+    // lecciones dentro, una tarjeta entera enlazada sacaba de la web con un toque al hueco.
+    <article className="bg-bg-100 border-border grid rounded-2xl border shadow-xs gap-6 p-4 sm:p-6 lg:grid-cols-2 lg:gap-8 lg:p-8">
       {project.images && project.images.length > 0 ? (
-        // relative z-10: los puntos del carrusel quedan por encima del enlace estirado de la tarjeta
         <ImageCarousel
           images={project.images}
           alt={project.name}
@@ -52,19 +51,21 @@ export function ProjectCard({ project, flipped = false }: Props) {
               href={project.github}
               target="_blank"
               rel="noreferrer noopener"
-              className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-[inherit] after:content-['']"
+              className="hover:text-accent-ink -my-1 inline-flex min-h-11 items-center rounded-sm transition-colors duration-(--ccp-dur-1)"
             >
               {project.name}
               <span className="sr-only"> (repositorio en GitHub)</span>
             </a>
           </h3>
-          {/* Indicador visual del destino; el enlace real es el título */}
-          <span
-            aria-hidden
-            className={buttonVariants({ variant: 'secondary', size: 'icon', shape: 'pill', className: 'pointer-events-none' })}
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label={`Código de ${project.name} en GitHub (se abre en otra pestaña)`}
+            className={buttonVariants({ variant: 'secondary', size: 'icon', shape: 'pill', className: 'shrink-0' })}
           >
             <Icon name="github" size={20} />
-          </span>
+          </a>
         </div>
 
         <Description text={project.description} />
@@ -74,8 +75,7 @@ export function ProjectCard({ project, flipped = false }: Props) {
         <div className="flex flex-col gap-4">
           <TagGroup title="Tecnologías" items={project.techs} limit={MAX_TECHS} badgeClassName="border-border-strong text-ink bg-transparent" />
 
-          {/* Las lecciones, plegadas: la tarjeta se lee de un vistazo y quien quiera, las abre.
-              relative z-10: por encima del enlace estirado de la tarjeta */}
+          {/* Las lecciones, plegadas: la tarjeta se lee de un vistazo y quien quiera, las abre */}
           {project.lessons.length > 0 ? (
             <details className="group/lessons relative z-10 self-start">
               <summary className="caption text-ink-muted hover:text-accent-ink flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-sm transition-colors duration-(--ccp-dur-1) [&::-webkit-details-marker]:hidden">
@@ -98,8 +98,7 @@ export function ProjectCard({ project, flipped = false }: Props) {
 
 /**
  * Quién hizo el proyecto, con su foto. Quien tiene CV se enlaza a él: así se
- * llega del trabajo a la persona. relative z-10: por encima del enlace
- * estirado de la tarjeta.
+ * llega del trabajo a la persona.
  */
 function Team({ slugs }: { slugs: string[] }) {
   const members = slugs
@@ -197,8 +196,7 @@ const LONG_DESCRIPTION = 200
 
 /**
  * Descripción del proyecto. Las largas se recortan: seis tarjetas enteras
- * hacían la sección eterna en móvil. relative z-10: el botón queda por encima
- * del enlace estirado de la tarjeta.
+ * hacían la sección eterna en móvil.
  */
 function Description({ text }: { text: string }) {
   const [open, setOpen] = useState(false)

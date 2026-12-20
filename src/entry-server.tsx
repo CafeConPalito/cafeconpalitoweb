@@ -14,7 +14,7 @@ import { LazyMotion, domAnimation } from 'framer-motion'
 import App from './App'
 
 export { people } from '@/data/people'
-export { homeMeta, personMeta, notFoundMeta, SITE_URL, absoluteUrl } from '@/lib/seo'
+export { homeMeta, personMeta, appreciationMeta, notFoundMeta, SITE_URL, absoluteUrl } from '@/lib/seo'
 
 export function render(url: string) {
   return renderToString(

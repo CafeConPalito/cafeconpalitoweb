@@ -6,7 +6,6 @@ import { Img } from '@/components/Img'
 import { ImageCarousel } from '@/components/ImageCarousel'
 import { Icon } from '@/lib/icons'
 import { TechIcon } from '@/lib/tech-icons'
-import { Reveal } from '@/components/Reveal'
 import { SectionHeading } from '@/components/SectionHeading'
 import { people } from '@/data/people'
 import type { InfoItem } from '@/data/types'
@@ -20,8 +19,10 @@ type Props = {
   visible?: number
   /** Lo que acabó antes de este año se pliega en «{title} anterior». */
   foldBefore?: number
-  /** Texto del desplegable; por defecto, según el motivo del plegado. */
+  /** Qué se pliega, para la etiqueta «Ver {foldLabel} (N)»; por defecto, según el motivo. */
   foldLabel?: string
+  /** Ancla de la sección, para el índice del CV. */
+  id?: string
 }
 
 /**
@@ -32,21 +33,23 @@ type Props = {
  * se juntan en una tarjeta: así se ve la progresión y no parecen dos empleos.
  * Lo antiguo o lo que pasa de cierto número se pliega: un CV se escanea.
  */
-export function Timeline({ title, items, siteLabel = 'Web', visible, foldBefore, foldLabel }: Props) {
+export function Timeline({ title, items, siteLabel = 'Web', visible, foldBefore, foldLabel, id }: Props) {
   const groups = groupByEntity(items)
   const split =
     foldBefore !== undefined
       ? groups.findIndex((group) => endYear(group[0].date) < foldBefore)
-      : visible !== undefined && groups.length > visible + 1
+      : visible !== undefined && groups.length > visible
         ? visible
         : -1
-  const shown = split === -1 ? groups : groups.slice(0, split)
-  const folded = split === -1 ? [] : groups.slice(split)
-  const label =
-    foldLabel ?? (foldBefore !== undefined ? `${title} anterior a ${foldBefore}` : `Ver ${folded.length} más`)
+  // Plegar un solo elemento no ahorra nada: la barra ocupa casi lo mismo
+  const fold = split !== -1 && groups.length - split >= 2
+  const shown = fold ? groups.slice(0, split) : groups
+  const folded = fold ? groups.slice(split) : []
+  // Un solo patrón: «Ver … (N)»
+  const label = `Ver ${foldLabel ?? (foldBefore !== undefined ? `${title.toLowerCase()} anterior a ${foldBefore}` : 'más')}`
 
   return (
-    <section className="flex flex-col gap-8">
+    <section id={id} className="flex scroll-mt-24 flex-col gap-8">
       <SectionHeading title={title} size="title" />
 
       <TimelineList groups={shown} siteLabel={siteLabel} />
@@ -55,7 +58,9 @@ export function Timeline({ title, items, siteLabel = 'Web', visible, foldBefore,
         <details className="group/fold">
           <summary className="surface hover:border-border-strong flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md px-5 py-3 font-medium transition-colors duration-(--ccp-dur-1) [&::-webkit-details-marker]:hidden">
             <span>
-              {label} <span className="text-ink-muted font-normal">({folded.length})</span>
+              <span className="group-open/fold:hidden">{label}</span>
+              <span className="hidden group-open/fold:inline">Ocultar</span>{' '}
+              <span className="text-ink-muted font-normal">({folded.length})</span>
             </span>
             <ChevronRight
               aria-hidden
@@ -80,20 +85,20 @@ function endYear(date?: string) {
 
 function TimelineList({ groups, siteLabel }: { groups: InfoItem[][]; siteLabel: string }) {
   return (
-    <ol className="border-border relative ml-4 flex flex-col gap-6 border-l-2 pl-5 sm:ml-2 sm:pl-8">
-      {groups.map((group, index) => (
+    // En móvil, sin raíl ni nodos: cada píxel de ancho es texto
+    <ol className="border-border relative flex flex-col gap-6 sm:ml-2 sm:border-l-2 sm:pl-8">
+      {groups.map((group) => (
         <li key={`${group[0].title}-${group[0].subtitle}`} className="relative">
           {/* Nodo sobre la línea */}
           <span
             aria-hidden
-            className="border-border bg-bg-300 text-ink absolute top-5 -left-[calc(1.25rem+1px)] flex size-8 -translate-x-1/2 items-center justify-center rounded-full border sm:size-11 sm:-left-[calc(2rem+1px)]"
+            className="border-border bg-bg-300 text-ink absolute top-5 hidden size-11 -translate-x-1/2 items-center justify-center rounded-full border sm:-left-[calc(2rem+1px)] sm:flex"
           >
             <Icon name={group[0].icon} size={18} />
           </span>
 
-          <Reveal delay={Math.min(index * 0.04, 0.2)}>
-            <TimelineCard entries={group} siteLabel={siteLabel} />
-          </Reveal>
+          {/* Sin fundido por tarjeta: es una página de lectura y se recorre deprisa */}
+          <TimelineCard entries={group} siteLabel={siteLabel} />
         </li>
       ))}
     </ol>
@@ -206,17 +211,36 @@ function Entry({ item, heading = false }: { item: InfoItem; heading?: boolean })
         </ul>
       ) : null}
 
-      {item.images && item.images.length > 0 ? (
-        <ImageCarousel images={item.images} alt={item.title} className="mt-1" />
-      ) : item.image ? (
-        <Img
-          src={item.image}
-          alt={item.title}
-          width={1600}
-          height={805}
-          loading="lazy"
-          frameClassName="border-border mt-1 aspect-[1600/805] rounded-md border"
-        />
+      {/* Las capturas, a petición: a ancho completo hacían de cada CV un segundo portfolio */}
+      {item.images?.length || item.image ? (
+        <details className="group/shots">
+          <summary
+            className={buttonVariants({
+              variant: 'ghost',
+              size: 'sm',
+              shape: 'pill',
+              className: '-ml-3 w-fit cursor-pointer list-none max-sm:h-11 [&::-webkit-details-marker]:hidden',
+            })}
+          >
+            <Icon name="camera" size={14} />
+            Ver capturas{item.images && item.images.length > 1 ? ` (${item.images.length})` : ''}
+            <ChevronRight aria-hidden className="size-4 transition-transform duration-(--ccp-dur-2) group-open/shots:rotate-90" />
+          </summary>
+          <div className="pt-2">
+            {item.images && item.images.length > 0 ? (
+              <ImageCarousel images={item.images} alt={item.title} />
+            ) : (
+              <Img
+                src={item.image!}
+                alt={item.title}
+                width={1600}
+                height={805}
+                loading="lazy"
+                frameClassName="border-border aspect-[1600/805] rounded-md border"
+              />
+            )}
+          </div>
+        </details>
       ) : null}
 
       {item.url || item.github ? (

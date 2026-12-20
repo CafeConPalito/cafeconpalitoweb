@@ -1,6 +1,5 @@
-import { useEffect, type ComponentProps } from 'react'
+import { useEffect, useState, type ComponentProps } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CopyEmail } from '@/components/CopyEmail'
 import { Footer } from '@/components/Footer'
 import { Img } from '@/components/Img'
 import { Navbar } from '@/components/Navbar'
@@ -35,6 +34,8 @@ const WITH_CV = people.filter((person) => person.hasPage)
 export default function PersonPage() {
   const { slug } = useParams()
   const person = getPerson(slug)
+  // Antes del posible 404: los hooks van siempre en el mismo orden
+  const current = useCurrentSection(SECTION_IDS)
 
   // Al imprimir se abren los plegados: en papel no se puede desplegar nada
   useEffect(() => {
@@ -49,6 +50,14 @@ export default function PersonPage() {
 
   const [headline, ...keywords] = (person.title ?? person.role).split(' | ')
   const projects = projectsOf(person)
+  const sections = [
+    person.about && { id: 'sobre-mi', label: 'Sobre mí' },
+    person.experience?.length && { id: 'experiencia', label: 'Experiencia' },
+    person.education?.length && { id: 'formacion', label: 'Formación' },
+    person.techStack?.length && { id: 'tecnologias', label: 'Tecnologías' },
+    projects.length && { id: 'proyectos', label: 'Proyectos' },
+    person.languages?.length && { id: 'idiomas', label: 'Idiomas' },
+  ].filter((section): section is { id: string; label: string } => Boolean(section))
 
   return (
     <>
@@ -60,98 +69,108 @@ export default function PersonPage() {
         tabIndex={-1}
         className="mx-auto flex max-w-4xl flex-col gap-16 px-4 pt-28 pb-16 outline-none sm:px-6 sm:pt-32 sm:pb-24"
       >
-        {/* Cabecera. Sin Reveal: es lo primero que se lee y no puede depender de una animación */}
-        <header className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
-          <Img
-            src={person.avatar}
-            alt=""
-            width={598}
-            height={795}
-            fetchPriority="high"
-            frameClassName="border-border-strong size-32 shrink-0 rounded-full border-2 shadow-md sm:size-36"
-            className="object-top"
-          />
-
-          <div className="flex min-w-0 flex-col items-center gap-3 sm:items-start">
-            <Link
-              to="/#equipo"
-              className="caption text-ink-muted hover:text-accent-ink -my-2 flex min-h-11 items-center gap-2 rounded-sm transition-colors duration-(--ccp-dur-1) print:hidden"
-            >
-              <Icon name="coffee" size={14} className="text-accent-ink" />
-              <span>
-                Miembro de <span translate="no">{site.name}</span>
-              </span>
-            </Link>
-            <h1 className="text-[32px] leading-10 font-bold tracking-[-0.5px] sm:text-[48px] sm:leading-[56px]">
-              {person.name}
-            </h1>
-            <div className="flex flex-col gap-1">
-              <p className="text-lg font-medium">{headline}</p>
-              {keywords.length > 0 ? (
-                <p className="text-ink-muted text-sm">{keywords.join(' · ')}</p>
-              ) : null}
+        {/* Cabecera compacta: foto, quién es y todas las acciones en una sola franja,
+            con el índice debajo. Sin Reveal: es lo primero que se lee */}
+        <header className="flex flex-col gap-6">
+          <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:gap-7 sm:text-left">
+            {/* La foto con forma de taza y la taza plana desplazada detrás, como en la portada */}
+            <div className="relative w-24 shrink-0 sm:w-28">
+              <div
+                aria-hidden
+                className="bg-bg-200 border-border absolute inset-0 translate-x-2 translate-y-2 rounded-t-xl rounded-b-[50%] border"
+              />
+              <Img
+                src={person.avatar}
+                alt=""
+                width={598}
+                height={795}
+                fetchPriority="high"
+                frameClassName="border-border-strong/60 relative aspect-3/4 rounded-t-xl rounded-b-[50%] border shadow-md"
+                className="object-top"
+              />
             </div>
 
-            {person.location ? (
-              <p className="text-ink-muted flex items-center gap-1.5 text-sm">
-                <Icon name="map-pin" size={16} />
-                {person.location}
+            <div className="flex min-w-0 flex-col items-center gap-2 sm:items-start">
+              <h1 className="text-[32px] leading-10 font-bold tracking-[-0.5px] sm:text-[40px] sm:leading-[48px]">
+                {person.name}
+              </h1>
+              <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:justify-start">
+                <span className="text-lg font-medium">{headline}</span>
+                {person.location ? (
+                  <span className="text-ink-muted flex items-center gap-1 text-sm">
+                    <Icon name="map-pin" size={14} />
+                    {person.location}
+                  </span>
+                ) : null}
               </p>
-            ) : null}
+              {keywords.length > 0 ? <p className="text-ink-muted text-sm">{keywords.join(' · ')}</p> : null}
 
-            <Actions person={person} className="mt-2 justify-center sm:justify-start" />
-            {person.contact?.email ? <CopyEmail email={person.contact.email} className="justify-center sm:justify-start" /> : null}
+              <Actions person={person} className="mt-3 justify-center sm:justify-start" />
+            </div>
           </div>
+
+          {/* Índice de la página: en un CV largo, saltar a Formación no debería ser a ciegas */}
+          <nav aria-label="Secciones del CV" className="border-border border-t pt-5 print:hidden">
+            {/* A todo el ancho y con peso: es la forma de moverse por el CV */}
+            <ul className="grid grid-cols-3 gap-2 sm:flex">
+              {sections.map((section) => (
+                <li key={section.id} className="sm:flex-1">
+                  <a
+                    href={`#${section.id}`}
+                    aria-current={section.id === current ? 'location' : undefined}
+                    className="border-border bg-bg-200 text-ink hover:border-border-strong hover:bg-bg-300 aria-[current]:border-accent aria-[current]:bg-bg-300 flex min-h-11 items-center justify-center rounded-full border px-3 text-[15px] font-medium transition-colors duration-(--ccp-dur-1)"
+                  >
+                    {section.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </header>
 
         {person.about ? (
-          <Reveal>
-            <section className="flex flex-col gap-4">
-              <SectionHeading title="Sobre mí" size="title" />
-              <p className="text-ink-muted max-w-prose leading-relaxed">{person.about}</p>
-            </section>
-          </Reveal>
+          <section id="sobre-mi" className="flex scroll-mt-24 flex-col gap-4">
+            <SectionHeading title="Sobre mí" size="title" />
+            <p className="text-ink-muted leading-relaxed">{person.about}</p>
+          </section>
         ) : null}
 
+        {/* Orden de lectura de quien selecciona: dónde trabaja, qué ha estudiado, con qué, qué ha hecho */}
         {person.experience && person.experience.length > 0 ? (
-          <Timeline title="Experiencia" items={person.experience} siteLabel="Web de la empresa" foldBefore={2020} />
+          <Timeline id="experiencia" title="Experiencia" items={person.experience} siteLabel="Web de la empresa" foldBefore={2020} />
+        ) : null}
+
+        {person.education && person.education.length > 0 ? (
+          <Timeline id="formacion" title="Formación" items={person.education} siteLabel="Web del centro" />
+        ) : null}
+
+        {person.techStack && person.techStack.length > 0 ? (
+          <section id="tecnologias" className="flex scroll-mt-24 flex-col gap-5">
+            <SectionHeading title="Tecnologías" size="title" />
+            <TechStack technologies={person.techStack} />
+          </section>
         ) : null}
 
         {/* Proyectos: los del CV y los del grupo en los que participó. Se ven 3; el resto, plegado */}
         {projects.length > 0 ? (
-          <Timeline title="Proyectos" items={projects} visible={3} foldLabel="Ver más proyectos" />
-        ) : null}
-
-        {person.techStack && person.techStack.length > 0 ? (
-          <Reveal>
-            <section className="flex flex-col gap-5">
-              <SectionHeading title="Tecnologías" size="title" />
-              <TechStack technologies={person.techStack} />
-            </section>
-          </Reveal>
-        ) : null}
-
-        {person.education && person.education.length > 0 ? (
-          <Timeline title="Formación" items={person.education} siteLabel="Web del centro" />
+          <Timeline id="proyectos" title="Proyectos" items={projects} visible={3} foldLabel="más proyectos" />
         ) : null}
 
         {person.languages && person.languages.length > 0 ? (
-          <Reveal>
-            <section className="flex flex-col gap-5">
-              <SectionHeading title="Idiomas" size="title" />
-              <ul className="flex flex-wrap gap-2">
-                {person.languages.map((language) => (
-                  <li
-                    key={language.name}
-                    className="border-border bg-bg-200 flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm"
-                  >
-                    <span className="font-medium">{language.name}</span>
-                    <span className="text-ink-muted">· {language.level}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </Reveal>
+          <section id="idiomas" className="flex scroll-mt-24 flex-col gap-5">
+            <SectionHeading title="Idiomas" size="title" />
+            <ul className="flex flex-wrap gap-2">
+              {person.languages.map((language) => (
+                <li
+                  key={language.name}
+                  className="border-border bg-bg-200 flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm"
+                >
+                  <span className="font-medium">{language.name}</span>
+                  <span className="text-ink-muted">· {language.level}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
 
         <Closing person={person} />
@@ -163,6 +182,38 @@ export default function PersonPage() {
 }
 
 const firstName = (person: Person) => person.shortName.split(' ')[0]
+
+/**
+ * Sección que se está leyendo: la última cuyo título ya ha pasado por debajo
+ * de la cabecera fija. Marca el chip del índice correspondiente.
+ */
+const SECTION_IDS = ['sobre-mi', 'experiencia', 'formacion', 'tecnologias', 'proyectos', 'idiomas']
+
+function useCurrentSection(ids: string[]) {
+  const [current, setCurrent] = useState<string | undefined>(undefined)
+  const key = ids.join(',')
+
+  useEffect(() => {
+    const update = () => {
+      const line = 120
+      let found: string | undefined
+      for (const id of key.split(',')) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) found = id
+      }
+      setCurrent(found)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [key])
+
+  return current
+}
 
 /**
  * Proyectos de una persona: los de su CV y, detrás, los del grupo en los que
@@ -209,35 +260,33 @@ function Actions({
   const name = firstName(person)
 
   return (
-    <div className={cn('flex flex-col gap-3 print:hidden', className)}>
-      <div className="flex flex-wrap justify-[inherit] gap-2">
-        {contact?.cv ? (
-          <a href={contact.cv} download className={buttonVariants({ variant: 'primary', shape: 'pill' })}>
-            <Icon name="download" size={16} />
-            Descargar CV <span className="font-normal opacity-80">(PDF)</span>
-          </a>
-        ) : (
-          <a
-            href={mailto(site.email, `${contactCopy.subjects.cvRequest} ${person.shortName}`)}
-            className={buttonVariants({ variant: 'primary', shape: 'pill' })}
-          >
-            <Icon name="mail" size={16} />
-            Pide el CV de {name}
-          </a>
-        )}
-        {contact?.email ? (
-          <a href={mailto(contact.email)} className={buttonVariants({ variant: 'secondary', shape: 'pill' })}>
-            <Icon name="mail" size={16} />
-            {place === 'header' ? 'Escríbeme' : `Escribe a ${name}`}
-          </a>
-        ) : null}
-      </div>
+    <div className={cn('flex flex-wrap items-center gap-2 print:hidden', className)}>
+      {contact?.cv ? (
+        <a href={contact.cv} download className={buttonVariants({ variant: 'primary', shape: 'pill' })}>
+          <Icon name="download" size={16} />
+          Descargar CV <span className="font-normal opacity-80">(PDF)</span>
+        </a>
+      ) : (
+        <a
+          href={mailto(site.email, `${contactCopy.subjects.cvRequest} ${person.shortName}`)}
+          className={buttonVariants({ variant: 'primary', shape: 'pill' })}
+        >
+          <Icon name="mail" size={16} />
+          Pide el CV de {name}
+        </a>
+      )}
+      {contact?.email ? (
+        <a href={mailto(contact.email)} className={buttonVariants({ variant: 'secondary', shape: 'pill' })}>
+          <Icon name="mail" size={16} />
+          {place === 'header' ? 'Escríbeme' : `Escribe a ${name}`}
+        </a>
+      ) : null}
 
-      {place === 'header' && (contact?.github || contact?.linkedin) ? (
-        <div className="flex flex-wrap justify-[inherit] gap-1">
-          {contact.github ? <ExternalLink icon="github" href={contact.github} label="GitHub" /> : null}
-          {contact.linkedin ? <ExternalLink icon="linkedin" href={contact.linkedin} label="LinkedIn" /> : null}
-        </div>
+      {place === 'header' ? (
+        <>
+          {contact?.github ? <ExternalLink icon="github" href={contact.github} label="GitHub" /> : null}
+          {contact?.linkedin ? <ExternalLink icon="linkedin" href={contact.linkedin} label="LinkedIn" /> : null}
+        </>
       ) : null}
     </div>
   )
@@ -325,12 +374,12 @@ function ExternalLink({ icon, label, className, ...props }: ComponentProps<'a'> 
     <a
       target="_blank"
       rel="noreferrer noopener"
+      aria-label={`${label} (se abre en otra pestaña)`}
+      title={label}
       {...props}
-      className={buttonVariants({ variant: 'ghost', size: 'md', shape: 'pill', className: cn('px-3', className) })}
+      className={buttonVariants({ variant: 'ghost', size: 'icon', shape: 'pill', className })}
     >
-      <Icon name={icon} size={16} />
-      {label}
-      <span className="sr-only"> (se abre en otra pestaña)</span>
+      <Icon name={icon} size={20} />
     </a>
   )
 }

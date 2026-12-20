@@ -1,7 +1,7 @@
 /**
  * Prerenderizado: se ejecuta después de `vite build` y del build SSR.
  *
- * Por cada ruta (portada, cada página de CV y la 404) escribe un HTML con el
+ * Por cada ruta (portada, cada página de CV, agradecimientos y la 404) escribe un HTML con el
  * contenido ya pintado y, en el <head>, su título, descripción, URL canónica,
  * Open Graph, Twitter y JSON-LD. Así Google indexa sin esperar a renderizar
  * JavaScript y las redes sociales enseñan la vista previa correcta.
@@ -20,7 +20,7 @@ const root = path.resolve(import.meta.dirname, '..')
 const dist = path.join(root, 'dist')
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js')
 
-const { render, people, homeMeta, personMeta, notFoundMeta, SITE_URL, absoluteUrl } = await import(
+const { render, people, homeMeta, personMeta, appreciationMeta, notFoundMeta, SITE_URL, absoluteUrl } = await import(
   pathToFileURL(ssrEntry).href
 )
 
@@ -84,6 +84,7 @@ const routes = [
   ...people
     .filter((person) => person.hasPage)
     .map((person) => ({ url: `/${person.slug}`, file: `${person.slug}/index.html`, meta: personMeta(person) })),
+  { url: '/agradecimientos', file: 'agradecimientos/index.html', meta: appreciationMeta },
 ]
 
 for (const route of routes) {

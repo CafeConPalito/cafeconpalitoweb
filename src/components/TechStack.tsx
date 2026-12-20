@@ -1,12 +1,13 @@
 import type { Technology } from '@/data/types'
-import { groupTechs } from '@/lib/tech-groups'
+import { groupTechs, isTool } from '@/lib/tech-groups'
 import { TechIcon } from '@/lib/tech-icons'
 
 /**
  * Tecnologías de un CV, agrupadas por categoría (Lenguajes, Backend, IA...).
  * Con listas cortas un solo grupo no aporta nada, así que van sin agrupar.
  */
-export function TechStack({ technologies }: { technologies: Technology[] }) {
+export function TechStack({ technologies: all }: { technologies: Technology[] }) {
+  const technologies = all.filter((tech) => isTool(tech.name))
   const groups = groupTechs(technologies)
 
   if (technologies.length <= 8 || groups.length < 2) return <Chips technologies={technologies} />

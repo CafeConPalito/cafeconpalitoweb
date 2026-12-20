@@ -183,7 +183,7 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "Acción principal; una por pantalla.",
-      "html": "<button class=\"ds-btn ds-btn-primary\">Contáctanos</button>",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Escríbenos</button>",
       "css": ".ds-btn{font-family:Ubuntu,system-ui,sans-serif;font-weight:500;font-size:16px;height:44px;padding:0 16px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:transform 120ms cubic-bezier(.2,.8,.2,1),background-color 120ms cubic-bezier(.2,.8,.2,1),color 120ms,border-color 120ms}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #e3a82b;outline-offset:2px}.ds-btn-primary{background:#e3a82b;color:#142545;box-shadow:0 1px 2px rgba(5,12,28,.3),0 1px 3px rgba(5,12,28,.2)}.ds-btn-primary:hover{background:#efbd4f}"
     },
     {
@@ -254,7 +254,7 @@
     "rules": [
       {
         "name": "The One Palito Rule",
-        "body": "Solo hay un botón mostaza por pantalla. La portada tiene «Contáctanos», y el del navbar no aparece hasta haberla dejado atrás.",
+        "body": "Solo hay un botón mostaza por pantalla. La portada tiene «Escríbenos», y el del navbar no aparece hasta haberla dejado atrás.",
         "section": "colors"
       },
       {

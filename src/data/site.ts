@@ -4,7 +4,7 @@ export const site = {
   name: 'Café Con Palito',
   logo: '/logo-negative-rb.webp',
   logoMark: '/logo-simple-negative-rb.webp',
-  tagline: 'Equipo de trabajo que busca el desarrollo académico y profesional de sus integrantes.',
+  tagline: 'Somos un grupo de estudio de programación de Cantabria: aprendemos programando, juntos, y crecemos como equipo.',
   /** Buzón de contacto del equipo. Es el único sitio donde aparece la dirección. */
   email: 'contacto@cafeconpalito.com',
 } as const
@@ -14,7 +14,6 @@ export const nav = [
   { label: 'Qué hacemos', icon: 'lightbulb', href: '#que-hacemos' },
   { label: 'Equipo', icon: 'users', href: '#equipo' },
   { label: 'Proyectos', icon: 'square-kanban', href: '#proyectos' },
-  { label: 'Agradecimientos', icon: 'heart-handshake', href: '#agradecimientos' },
 ] as const
 
 /** Organización de GitHub del grupo, enlazada desde el pie. */
@@ -90,14 +89,14 @@ export const join = {
   cta: 'Quiero sumarme',
 } as const
 
-/** Cierre de la portada: tras los agradecimientos, una última mano tendida. */
+/** Cierre de la portada: tras los proyectos, una última mano tendida. */
 export const closing = {
   title: '¿Hablamos?',
   body: 'Tanto si tienes un proyecto que necesita una mano como si quieres aprender con nosotros, escríbenos.',
   /** Caminos según quién llega: cada uno con su destino. */
   routes: {
     join: { title: '¿Quieres aprender con nosotros?', cta: 'Quiero sumarme' },
-    recruit: { title: '¿Buscas perfiles?', body: 'Cada integrante tiene su currículum en la web.', cta: 'Ver los currículums' },
+    recruit: { title: '¿Buscas perfiles?', body: 'Aquí tienes el currículum de cada integrante.' },
   },
 } as const
 
@@ -131,8 +130,12 @@ export const team = {
 } as const
 
 export const appreciation = {
-  kicker: 'Agradecimientos',
+  kicker: 'CFGS DAM · Promoción 2022-2024',
   title: '¡Gracias!',
+  lead: 'De esta clase del IES Augusto González de Linares nació Café Con Palito.',
+  leadLink: 'Así empezó todo',
+  /** Al final de la página: quien llega por aquí, que vea en qué andamos ahora. */
+  next: { title: 'Seguimos aprendiendo juntos', body: 'El grupo sigue: hacemos proyectos, nos revisamos el código y estamos abiertos a quien quiera sumarse.', cta: 'Mira en qué andamos ahora' },
   intro: [
     'Este espacio es para agradecer a todos los profesores y compañeros que nos han acompañado en nuestro camino. Sin vuestro apoyo, no podríamos haber llegado tan lejos.',
     'Muchas gracias a todos los profesores por la infinita paciencia, ya sabemos que no es fácil lidiar con nosotros, pero gracias a vosotros hemos aprendido mucho y hemos crecido como personas y como profesionales.',

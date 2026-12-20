@@ -87,6 +87,14 @@ export function personMeta(person: Person): PageMeta {
   }
 }
 
+export const appreciationMeta: PageMeta = {
+  title: `Agradecimientos | ${site.name}`,
+  description:
+    'Gracias a los profesores y compañeros del CFGS DAM que nos acompañaron: de aquella clase nació Café Con Palito.',
+  path: '/agradecimientos',
+  image: OG_IMAGE,
+}
+
 export const notFoundMeta: PageMeta = {
   title: `Página no encontrada | ${site.name}`,
   description: 'La página que buscas no existe.',

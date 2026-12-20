@@ -167,7 +167,7 @@ La paleta tiene tres colores de marca: navy de noche, crema de taza y mostaza de
 - Estados: éxito (#6cc08b) y error (#ee877c).
 
 ### Named Rules
-**The One Palito Rule.** Solo hay un botón mostaza por pantalla. La portada tiene «Contáctanos», y el del navbar no aparece hasta haberla dejado atrás.
+**The One Palito Rule.** Solo hay un botón mostaza por pantalla. La portada tiene «Escríbenos», y el del navbar no aparece hasta haberla dejado atrás.
 
 **The Ochre on Cream Rule.** Sobre crema, la mostaza no llega a contraste AA como texto. Ahí el texto y el foco de acento usan el ocre (#8a5d06); los rellenos mostaza se mantienen.
 
@@ -245,7 +245,7 @@ Barra fija de 64px con el logo (que gira −6° al pasar el ratón), los enlaces
 ### Contacto
 - **Un solo verbo:** «Escríbenos» en toda la web; los asuntos van rellenos según lo que se busca (proyecto, sumarse, pedir un CV).
 - **Copiar dirección:** junto a cada acción de correo importante aparece la dirección en texto, seleccionable, con un botón «Copiar dirección» que confirma con «Dirección copiada» (también para lectores de pantalla). Es la salida cuando `mailto:` no abre nada.
-- **Cierre de la portada** (`#contacto`): banda crema tras los agradecimientos con «Escríbenos» (primario) y «Quiero sumarme» (secundario). Mientras se ve, el navbar esconde su botón mostaza.
+- **Cierre de la portada** (`#contacto`): banda navy (`bg-100`, distinta del pie) tras la crema de Proyectos, con «Escríbenos» (primario, asunto neutro), la dirección copiable y dos caminos: «¿Quieres aprender con nosotros?» (enlace «Quiero sumarme») y «¿Buscas perfiles?» (los CV a mano). Mientras se ve, el navbar esconde su botón mostaza.
 
 ### CV
 - **Acción principal:** «Descargar CV (PDF)» en mostaza. Si falta el PDF, pasa a «Pide el CV de <Nombre>» hacia el correo del grupo. «Escríbeme» es secundario.

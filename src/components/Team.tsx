@@ -78,6 +78,14 @@ export function Team() {
               {origin.anecdote}
             </blockquote>
             <p className="text-ink-muted max-w-prose leading-relaxed font-light">{origin.closing}</p>
+            {/* La clase de la que salimos tiene su página de agradecimientos */}
+            <Link
+              to="/agradecimientos"
+              className="text-accent-ink hover:decoration-accent-ink decoration-accent-ink/40 flex min-h-11 items-center gap-2 self-start rounded-sm font-medium underline underline-offset-4 transition-[text-decoration-color] duration-(--ccp-dur-1)"
+            >
+              <Icon name="heart-handshake" size={18} />
+              Gracias a quienes nos acompañaron
+            </Link>
           </div>
         </div>
       </Reveal>
@@ -137,13 +145,10 @@ function PersonCard({ person, eager }: { person: Person; eager: boolean }) {
 
         {/* Sin recorte: la rejilla iguala la altura de las tarjetas de cada fila */}
         <p
-          className={cn(
-            'text-ink-muted hidden text-sm leading-relaxed font-light',
-            // Con CV, la tarjeta resume: el texto completo está a un clic
-            person.hasPage ? 'sm:line-clamp-4' : 'sm:block',
-          )}
+          className="text-ink-muted hidden text-sm leading-relaxed font-light sm:block"
         >
-          {person.bio}
+          {/* La primera frase: la tarjeta resume y todas miden lo mismo; el resto está en el CV */}
+          {firstSentence(person.bio)}
         </p>
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2">
@@ -174,4 +179,10 @@ function PersonCard({ person, eager }: { person: Person; eager: boolean }) {
       </div>
     </article>
   )
+}
+
+/** Primera frase de un texto (hasta el primer punto seguido de espacio). */
+function firstSentence(text: string) {
+  const end = text.search(/\.\s/)
+  return end === -1 ? text : text.slice(0, end + 1)
 }

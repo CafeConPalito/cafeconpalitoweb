@@ -12,10 +12,10 @@ import { isPlainClick, scrollToSection } from '@/lib/smooth-scroll'
 
 /**
  * Portada. Una sola idea y una acción, como en las webs que mejor convierten:
- * qué somos en el titular, una frase y «Contáctanos». La historia del nombre
+ * qué somos en el titular, una frase y «Escríbenos». La historia del nombre
  * se mudó a la sección del equipo.
  *
- * «Contáctanos» es la acción principal de la pantalla: el único botón mostaza.
+ * «Escríbenos» es la acción principal de la pantalla: el único botón mostaza.
  * El del navbar no aparece hasta dejar atrás la portada, para no duplicarlo.
  *
  * Profundidad sin degradados: la foto tiene forma de taza y se apoya sobre

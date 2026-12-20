@@ -1,4 +1,3 @@
-import { Appreciation } from '@/components/Appreciation'
 import { Closing } from '@/components/Closing'
 import { Footer } from '@/components/Footer'
 import { Hero } from '@/components/Hero'
@@ -20,7 +19,6 @@ export default function Home() {
         <Services />
         <Team />
         <Projects />
-        <Appreciation />
         <Closing />
       </main>
       <Footer />

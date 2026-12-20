@@ -14,7 +14,7 @@ Tres públicos con el mismo peso; ninguno manda sobre los demás:
 - **Gente que quiere sumarse**: estudiantes o desarrolladores que buscan un grupo con el que seguir aprendiendo.
 - **Alguien con un proyecto** que necesita una mano con el desarrollo.
 
-Público secundario: el profesorado y los compañeros del CFGS DAM, a quienes va dirigida la sección de agradecimientos.
+Público secundario: el profesorado y los compañeros del CFGS DAM, a quienes va dirigida la página de agradecimientos (`/agradecimientos`).
 
 ## Product Purpose
 
@@ -37,7 +37,7 @@ Es un grupo de estudio, no una empresa que vende software. Se juntan para seguir
 ## Capabilities and Constraints
 
 - Stack actual: Vite + React 19 + TypeScript, Tailwind CSS v4 (tokens en `@theme`), shadcn/ui, framer-motion con `LazyMotion` y react-router-dom.
-- Rutas: la portada (`#inicio`, `#que-hacemos`, `#equipo`, `#proyectos`, `#agradecimientos`) y una página de CV por cada integrante con `hasPage: true`, generada sin tocar el router.
+- Rutas: la portada (`#inicio`, `#que-hacemos`, `#equipo`, `#proyectos`, `#contacto`), `/agradecimientos` (antes era una sección de la portada; `/#agradecimientos` redirige) y una página de CV por cada integrante con `hasPage: true`, generada sin tocar el router.
 - Ahora hay 5 integrantes en `people.ts`, de los cuales 4 tienen página de CV (Albano, Daniel, Ramiro e Isabel; Carmen no). Prevén llegar a unos 12: todo diseño de equipo tiene que escalar a una rejilla de ~12 personas, nada de carruseles de uno en uno.
 - La dirección de contacto solo aparece en `site.email`.
 

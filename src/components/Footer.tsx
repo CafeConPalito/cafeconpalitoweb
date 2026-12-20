@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { closing, collaboration, contact, footer as copy, githubOrg, nav, site } from '@/data/site'
 import { CopyEmail } from '@/components/CopyEmail'
 import { people } from '@/data/people'
@@ -18,6 +18,9 @@ const WITH_CV = people.filter((person) => person.hasPage)
  * desde las páginas de CV. Lleva el lema tal cual, como pide la marca.
  */
 export function Footer({ currentSlug }: { currentSlug?: string } = {}) {
+  const { pathname } = useLocation()
+  const home = pathname === '/'
+
   return (
     <footer className="border-border bg-bg-200 border-t pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
@@ -46,6 +49,15 @@ export function Footer({ currentSlug }: { currentSlug?: string } = {}) {
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              to="/agradecimientos"
+              aria-current={pathname === '/agradecimientos' ? 'page' : undefined}
+              className={`${LINK} aria-[current]:text-ink aria-[current]:font-medium`}
+            >
+              Agradecimientos
+            </Link>
+          </li>
         </FooterColumn>
 
         <FooterColumn title="Currículums">
@@ -64,8 +76,8 @@ export function Footer({ currentSlug }: { currentSlug?: string } = {}) {
 
         <div className="flex flex-col gap-4">
           <h2 className="caption text-ink-muted">Contacto</h2>
-          {/* En un CV la pregunta por proyectos no encaja: ahí se ofrece hablar sin más */}
-          <p className="font-medium">{currentSlug ? closing.title : collaboration.title}</p>
+          {/* Fuera de la portada (un CV, los agradecimientos) la pregunta por proyectos no encaja: se ofrece hablar sin más */}
+          <p className="font-medium">{home ? collaboration.title : closing.title}</p>
           <a href={mailto(site.email, contact.subjects.general)} className={`${LINK} flex items-center gap-2`}>
             <Icon name="mail" size={16} className="shrink-0" />
             {contact.label}
@@ -94,7 +106,7 @@ export function Footer({ currentSlug }: { currentSlug?: string } = {}) {
 
 const LINK =
   // min-h-11 en móvil: son objetivos para el pulgar; en escritorio, a su altura de texto
-  'text-ink-muted hover:text-accent-ink inline-flex min-h-11 items-center rounded-sm text-sm transition-colors duration-(--ccp-dur-1) sm:min-h-0'
+  'text-ink-muted hover:text-accent-ink inline-flex min-h-11 min-w-11 items-center rounded-sm text-sm transition-colors duration-(--ccp-dur-1) sm:min-h-0'
 
 function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
   return (

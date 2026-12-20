@@ -50,7 +50,6 @@ const GROUP_OF: Record<string, TechGroup> = {
   MongoDB: 'Datos',
   Redis: 'Datos',
   'FAISS / Qdrant': 'Datos',
-  Salesforce: 'Datos',
 
   Docker: 'Infraestructura',
   Kubernetes: 'Infraestructura',
@@ -80,9 +79,14 @@ const CANONICAL: Record<string, string> = {
  * proyecto (técnicas, prácticas, herramientas de negocio). La portada no lo
  * enseña en su lista; cada CV sí.
  */
-const NOT_A_TECH = new Set(['RAG', 'Agentes de IA', 'CI/CD', 'Salesforce'])
+const CONCEPTS = new Set(['RAG', 'Agentes de IA', 'CI/CD'])
+const NOT_A_TECH = new Set([...CONCEPTS, 'Salesforce'])
 
+/** Para la portada: ni técnicas ni herramientas de negocio. */
 export const isTechnology = (name: string) => !NOT_A_TECH.has(name)
+
+/** Para los CV: las técnicas van en el texto, no como si fueran herramientas. */
+export const isTool = (name: string) => !CONCEPTS.has(name)
 
 export const canonicalTech = (name: string) => CANONICAL[name] ?? name
 

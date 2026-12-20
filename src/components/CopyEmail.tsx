@@ -30,18 +30,26 @@ export function CopyEmail({ email, className }: { email: string; className?: str
   }
 
   return (
-    <p className={cn('text-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-sm', className)}>
+    <p className={cn('text-ink-muted flex flex-wrap items-center gap-x-1 gap-y-1 text-sm', className)}>
       <span ref={address} className="text-ink select-all break-all">
         {email}
       </span>
+      {/* Solo el icono: el texto «Copiar dirección» va en aria-label y title, y
+          solo se ve texto un momento al copiar, como confirmación */}
       <button
         type="button"
         onClick={copy}
-        className="hover:text-accent-ink inline-flex min-h-11 items-center gap-1.5 rounded-sm px-1 font-medium transition-colors duration-(--ccp-dur-1) sm:min-h-8"
+        aria-label={`${contact.copyLabel} ${email}`}
+        title={contact.copyLabel}
+        className="hover:text-accent-ink hover:bg-bg-300/60 inline-flex size-11 items-center justify-center rounded-full transition-colors duration-(--ccp-dur-1) sm:size-8"
       >
-        <Icon name={copied ? 'check' : 'copy'} size={14} />
-        {copied ? contact.copiedLabel : contact.copyLabel}
+        <Icon name={copied ? 'check' : 'copy'} size={15} />
       </button>
+      {copied ? (
+        <span aria-hidden className="text-accent-ink font-medium">
+          {contact.copiedLabel}
+        </span>
+      ) : null}
       {status === 'failed' ? <span className="text-ink w-full">{contact.copyFailedLabel}</span> : null}
       <span className="sr-only" aria-live="polite">
         {copied ? contact.copiedLabel : status === 'failed' ? contact.copyFailedLabel : ''}
