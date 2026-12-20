@@ -1,4 +1,5 @@
 import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { useLocation } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
 /**
@@ -8,8 +9,7 @@ import { cn } from '@/lib/utils'
  *    y palitos, en tonos navy muy cercanos al fondo. Se mueven con el scroll a
  *    velocidades distintas: las lejanas, poco; las cercanas, más. Ese desfase es
  *    lo que da sensación de capas.
- * 2. Una rejilla de puntos tras la portada.
- * 3. Un grano muy fino en todo el fondo, fijo, que quita el aspecto de color plano.
+ * 2. Un grano muy fino en todo el fondo, fijo, que quita el aspecto de color plano.
  *
  * Todo es decorativo (aria-hidden), no recibe clics y solo anima transform.
  * Con «reducir movimiento» las formas se quedan quietas.
@@ -23,22 +23,20 @@ type Shape = {
   kind: 'cup-outline' | 'cup' | 'stick' | 'dots'
 }
 
-/** Posiciones en % de la altura de la página, para que valgan en la home y en los CV. */
+/**
+ * Posiciones en % de la altura de la portada. Pocas y lejos del texto: es
+ * ambiente, no decoración que compita con el contenido. En los CV no hay
+ * formas (son páginas de lectura y de largo muy distinto): solo el grano.
+ */
 const SHAPES: Shape[] = [
-  // Portada
-  { kind: 'dots', className: 'top-28 left-[-2rem] h-64 w-80 sm:left-[2%]', speed: 0.08 },
-  { kind: 'cup-outline', className: 'top-[-8rem] right-[-14rem] h-[46rem] w-[38rem]', speed: 0.18 },
+  // La portada va limpia: ahí la taza, el palito y el vapor ya cuentan la historia
   // Equipo
   { kind: 'cup', className: 'top-[16%] left-[-12rem] h-[30rem] w-[24rem]', speed: -0.06 },
-  { kind: 'stick', className: 'top-[22%] right-[6%] h-[22rem] w-7', speed: -0.14 },
-  { kind: 'cup-outline', className: 'top-[32%] left-[-18rem] h-[36rem] w-[30rem]', speed: 0.05 },
-  { kind: 'dots', className: 'top-[40%] right-[3%] h-72 w-64', speed: -0.08 },
+  { kind: 'stick', className: 'top-[24%] right-[6%] h-[22rem] w-7', speed: -0.14 },
   // Proyectos y agradecimientos
   { kind: 'cup-outline', className: 'top-[48%] right-[-16rem] h-[40rem] w-[32rem]', speed: 0.1 },
-  { kind: 'stick', className: 'top-[64%] left-[4%] h-[26rem] w-8', speed: -0.1 },
-  { kind: 'cup', className: 'top-[78%] right-[-8rem] h-[26rem] w-[21rem]', speed: -0.05 },
-  { kind: 'dots', className: 'top-[84%] left-[2%] h-64 w-72', speed: -0.04 },
-  { kind: 'cup-outline', className: 'top-[90%] left-[-14rem] h-[34rem] w-[28rem]', speed: 0.06 },
+  { kind: 'dots', className: 'top-[66%] left-[2%] h-64 w-72', speed: -0.04 },
+  { kind: 'cup', className: 'top-[82%] right-[-8rem] h-[26rem] w-[21rem]', speed: -0.05 },
 ]
 
 /** Puntos de 1,5 px cada 22 px, en el color de borde. SVG y no gradiente. */
@@ -60,10 +58,11 @@ const SHAPE_STYLES: Record<Shape['kind'], string> = {
 export function Backdrop() {
   const reduced = useReducedMotion()
   const { scrollY } = useScroll()
+  const shapes = useLocation().pathname === '/' ? SHAPES : []
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      {SHAPES.map((shape, i) => (
+    <div aria-hidden data-backdrop className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      {shapes.map((shape, i) => (
         <ParallaxShape key={i} shape={shape} scrollY={scrollY} still={Boolean(reduced)} />
       ))}
 

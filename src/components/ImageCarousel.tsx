@@ -83,7 +83,7 @@ export function ImageCarousel({
       </div>
 
       {images.length > 1 ? (
-        <div className="flex justify-center gap-2">
+        <div className="flex justify-center">
           {images.map((src, i) => (
             <button
               key={src}
@@ -91,7 +91,8 @@ export function ImageCarousel({
               onClick={() => setIndex(i)}
               aria-label={`Ver imagen ${i + 1} de ${images.length}`}
               aria-current={i === index ? 'true' : undefined}
-              className="group flex h-6 items-center px-0.5"
+              // 44 px de área táctil aunque el punto se vea de 6
+              className="group flex h-11 min-w-11 items-center justify-center"
             >
               <span
                 className={cn(

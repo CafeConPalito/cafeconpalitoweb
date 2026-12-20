@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { collaboration, footer as copy, githubOrg, nav, site } from '@/data/site'
+import { closing, collaboration, contact, footer as copy, githubOrg, nav, site } from '@/data/site'
+import { CopyEmail } from '@/components/CopyEmail'
 import { people } from '@/data/people'
 import { Icon } from '@/lib/icons'
+import { mailto } from '@/lib/mailto'
 
 /** El año no cambia mientras la página está abierta: se calcula una vez. */
 const YEAR = new Date().getFullYear()
@@ -15,7 +17,7 @@ const WITH_CV = people.filter((person) => person.hasPage)
  * barra inferior. Los enlaces de sección van a `/#id`, así valen también
  * desde las páginas de CV. Lleva el lema tal cual, como pide la marca.
  */
-export function Footer() {
+export function Footer({ currentSlug }: { currentSlug?: string } = {}) {
   return (
     <footer className="border-border bg-bg-200 border-t pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
@@ -49,7 +51,11 @@ export function Footer() {
         <FooterColumn title="Currículums">
           {WITH_CV.map((person) => (
             <li key={person.slug}>
-              <Link to={`/${person.slug}`} className={LINK}>
+              <Link
+                to={`/${person.slug}`}
+                aria-current={person.slug === currentSlug ? 'page' : undefined}
+                className={`${LINK} aria-[current]:text-ink aria-[current]:font-medium`}
+              >
                 {person.shortName}
               </Link>
             </li>
@@ -58,11 +64,13 @@ export function Footer() {
 
         <div className="flex flex-col gap-4">
           <h2 className="caption text-ink-muted">Contacto</h2>
-          <p className="font-medium">{collaboration.title}</p>
-          <a href={`mailto:${site.email}`} className={`${LINK} flex items-center gap-2 break-all`}>
+          {/* En un CV la pregunta por proyectos no encaja: ahí se ofrece hablar sin más */}
+          <p className="font-medium">{currentSlug ? closing.title : collaboration.title}</p>
+          <a href={mailto(site.email, contact.subjects.general)} className={`${LINK} flex items-center gap-2`}>
             <Icon name="mail" size={16} className="shrink-0" />
-            {site.email}
+            {contact.label}
           </a>
+          <CopyEmail email={site.email} className="-mt-2" />
           <a
             href={githubOrg}
             target="_blank"
@@ -85,7 +93,8 @@ export function Footer() {
 }
 
 const LINK =
-  'text-ink-muted hover:text-accent-ink rounded-sm text-sm transition-colors duration-(--ccp-dur-1)'
+  // min-h-11 en móvil: son objetivos para el pulgar; en escritorio, a su altura de texto
+  'text-ink-muted hover:text-accent-ink inline-flex min-h-11 items-center rounded-sm text-sm transition-colors duration-(--ccp-dur-1) sm:min-h-0'
 
 function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
   return (

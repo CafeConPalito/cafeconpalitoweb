@@ -39,7 +39,7 @@ export default function App() {
       {/* Salto al contenido: primer elemento tabulable, visible solo con foco */}
       <a
         href="#contenido"
-        className="bg-accent text-on-accent fixed top-3 left-3 z-[60] -translate-y-20 rounded-md px-4 py-2 font-medium shadow-lg focus-visible:translate-y-0"
+        className="bg-accent text-on-accent fixed top-3 left-3 z-[60] -translate-y-20 rounded-md px-4 py-2.5 font-medium shadow-lg focus-visible:translate-y-0"
       >
         Saltar al contenido
       </a>

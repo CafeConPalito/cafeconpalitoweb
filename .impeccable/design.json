@@ -1,43 +1,180 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T00:00:00Z",
+  "generatedAt": "2026-12-20T16:00:00Z",
   "title": "Design System: Café Con Palito",
   "extensions": {
     "colorMeta": {
-      "mustard": { "role": "primary", "displayName": "Mostaza de Palito", "canonical": "#e3a82b", "tonalRamp": ["#3d2a05", "#5c3f08", "#8a5d06", "#b5800f", "#e3a82b", "#efbd4f", "#f5d58e", "#fbeecf"] },
-      "navy": { "role": "neutral", "displayName": "Navy de Noche", "canonical": "#142545", "tonalRamp": ["#0b1630", "#142545", "#1c3157", "#243c68", "#2e4570", "#4b5873", "#7686a6", "#d9deea"] },
-      "cream": { "role": "neutral", "displayName": "Blanco Espuma", "canonical": "#f4efe4", "tonalRamp": ["#3a3527", "#6b6352", "#8d8a85", "#d8cdb6", "#e1d7c2", "#ebe3d2", "#f4efe4", "#fbf8f1"] },
-      "ink-muted": { "role": "neutral", "displayName": "Gris Azulado", "canonical": "#aeb4c2" },
-      "ochre-ink": { "role": "primary", "displayName": "Ocre Tinta", "canonical": "#8a5d06" },
-      "success": { "role": "status", "displayName": "Éxito", "canonical": "#6cc08b" },
-      "danger": { "role": "status", "displayName": "Error", "canonical": "#ee877c" }
+      "mustard": {
+        "role": "primary",
+        "displayName": "Mostaza de Palito",
+        "canonical": "#e3a82b",
+        "tonalRamp": [
+          "#3d2a05",
+          "#5c3f08",
+          "#8a5d06",
+          "#b5800f",
+          "#e3a82b",
+          "#efbd4f",
+          "#f5d58e",
+          "#fbeecf"
+        ]
+      },
+      "navy": {
+        "role": "neutral",
+        "displayName": "Navy de Noche",
+        "canonical": "#142545",
+        "tonalRamp": [
+          "#0b1630",
+          "#142545",
+          "#1c3157",
+          "#243c68",
+          "#2e4570",
+          "#4b5873",
+          "#7686a6",
+          "#d9deea"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Blanco Espuma",
+        "canonical": "#f4efe4",
+        "tonalRamp": [
+          "#3a3527",
+          "#6b6352",
+          "#8d8a85",
+          "#d8cdb6",
+          "#e1d7c2",
+          "#ebe3d2",
+          "#f4efe4",
+          "#fbf8f1"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Gris Azulado",
+        "canonical": "#aeb4c2"
+      },
+      "ochre-ink": {
+        "role": "primary",
+        "displayName": "Ocre Tinta",
+        "canonical": "#8a5d06"
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Éxito",
+        "canonical": "#6cc08b"
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Error",
+        "canonical": "#ee877c"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Solo el titular de la portada." },
-      "headline": { "displayName": "Headline", "purpose": "Titulares de sección (h2)." },
-      "title": { "displayName": "Title", "purpose": "Nombres de proyecto y subtítulos de sección." },
-      "lead": { "displayName": "Lead", "purpose": "Entradillas en ink-muted, peso 300." },
-      "body": { "displayName": "Body", "purpose": "Texto corrido." },
-      "label": { "displayName": "Caption", "purpose": "Overlines y kickers en mayúsculas." },
-      "mono": { "displayName": "Mono", "purpose": "Fragmentos técnicos." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el titular de la portada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titulares de sección (h2)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres de proyecto y subtítulos de sección."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Entradillas en ink-muted, peso 300."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido."
+      },
+      "label": {
+        "displayName": "Caption",
+        "purpose": "Overlines y kickers en mayúsculas."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Fragmentos técnicos."
+      },
+      "display-tablet": {
+        "displayName": "Display (tablet)",
+        "purpose": "Titular de portada desde sm; número del 404."
+      },
+      "display-mobile": {
+        "displayName": "Display (móvil)",
+        "purpose": "Titular de portada en móvil."
+      },
+      "headline-mobile": {
+        "displayName": "Headline (móvil)",
+        "purpose": "Titulares de sección, nombre del CV y cierre en móvil."
+      }
     },
     "shadows": [
-      { "name": "xs", "value": "0 1px 2px rgba(5,12,28,0.3), 0 1px 3px rgba(5,12,28,0.2)", "purpose": "Superficies en reposo y botón primario." },
-      { "name": "sm", "value": "0 2px 6px rgba(5,12,28,0.35), 0 1px 2px rgba(5,12,28,0.3)", "purpose": "Hover de botones (.lift)." },
-      { "name": "md", "value": "0 12px 32px rgba(5,12,28,0.5), 0 2px 6px rgba(5,12,28,0.3)", "purpose": "Hover de tarjetas enlazadas (.lift-card)." },
-      { "name": "lg", "value": "0 18px 44px rgba(5,12,28,0.55), 0 4px 10px rgba(5,12,28,0.35)", "purpose": "Capas flotantes." },
-      { "name": "xl", "value": "0 28px 56px rgba(5,12,28,0.6), 0 8px 16px rgba(5,12,28,0.4)", "purpose": "Capas flotantes." }
+      {
+        "name": "xs",
+        "value": "0 1px 2px rgba(5,12,28,0.3), 0 1px 3px rgba(5,12,28,0.2)",
+        "purpose": "Superficies en reposo y botón primario."
+      },
+      {
+        "name": "sm",
+        "value": "0 2px 6px rgba(5,12,28,0.35), 0 1px 2px rgba(5,12,28,0.3)",
+        "purpose": "Hover de botones (.lift)."
+      },
+      {
+        "name": "md",
+        "value": "0 12px 32px rgba(5,12,28,0.5), 0 2px 6px rgba(5,12,28,0.3)",
+        "purpose": "Hover de tarjetas enlazadas (.lift-card)."
+      },
+      {
+        "name": "lg",
+        "value": "0 18px 44px rgba(5,12,28,0.55), 0 4px 10px rgba(5,12,28,0.35)",
+        "purpose": "Capas flotantes."
+      },
+      {
+        "name": "xl",
+        "value": "0 28px 56px rgba(5,12,28,0.6), 0 8px 16px rgba(5,12,28,0.4)",
+        "purpose": "Capas flotantes."
+      }
     ],
     "motion": [
-      { "name": "ease-ccp", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Curva estándar." },
-      { "name": "ease-ccp-spring", "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "purpose": "Rebote del logo." },
-      { "name": "dur-1", "value": "120ms", "purpose": "Hover de controles." },
-      { "name": "dur-2", "value": "200ms", "purpose": "Cambios de color de tarjeta." },
-      { "name": "dur-3", "value": "320ms", "purpose": "Elevación de tarjeta y fundido de imagen." }
+      {
+        "name": "ease-ccp",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Curva estándar."
+      },
+      {
+        "name": "ease-ccp-spring",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Rebote del logo."
+      },
+      {
+        "name": "dur-1",
+        "value": "120ms",
+        "purpose": "Hover de controles."
+      },
+      {
+        "name": "dur-2",
+        "value": "200ms",
+        "purpose": "Cambios de color de tarjeta."
+      },
+      {
+        "name": "dur-3",
+        "value": "320ms",
+        "purpose": "Elevación de tarjeta y fundido de imagen."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "lg", "value": "1024px" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
     ]
   },
   "components": [
@@ -115,12 +252,29 @@
       "Movimiento corto y suave (120–320 ms) que respeta `prefers-reduced-motion`."
     ],
     "rules": [
-      { "name": "The One Palito Rule", "body": "Solo hay un botón mostaza por pantalla. La portada tiene «Contáctanos», y el del navbar no aparece hasta haberla dejado atrás.", "section": "colors" },
-      { "name": "The Ochre on Cream Rule", "body": "Sobre crema, la mostaza no llega a contraste AA como texto. Ahí el texto y el foco de acento usan el ocre (#8a5d06); los rellenos mostaza se mantienen.", "section": "colors" },
-      { "name": "The Never Animate Shadows Rule", "body": "No se transiciona `box-shadow`. La sombra de hover vive en un `::before` y solo se anima su opacidad. El elemento sube con `transform`: 1px en los botones y 3px en las tarjetas. Al pulsar, se encoge a 0.97.", "section": "elevation" },
-      { "name": "The No Gradients, No Glass Rule", "body": "No hay degradados de fondo ni `backdrop-filter` decorativo. La profundidad sale de las capas planas desplazadas, como la taza de la portada que se apoya sobre otra taza plana.", "section": "elevation" }
+      {
+        "name": "The One Palito Rule",
+        "body": "Solo hay un botón mostaza por pantalla. La portada tiene «Contáctanos», y el del navbar no aparece hasta haberla dejado atrás.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ochre on Cream Rule",
+        "body": "Sobre crema, la mostaza no llega a contraste AA como texto. Ahí el texto y el foco de acento usan el ocre (#8a5d06); los rellenos mostaza se mantienen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Animate Shadows Rule",
+        "body": "No se transiciona `box-shadow`. La sombra de hover vive en un `::before` y solo se anima su opacidad. El elemento sube con `transform`: 1px en los botones y 3px en las tarjetas. Al pulsar, se encoge a 0.97.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Gradients, No Glass Rule",
+        "body": "No hay degradados de fondo ni `backdrop-filter` decorativo. La profundidad sale de las capas planas desplazadas, como la taza de la portada que se apoya sobre otra taza plana.",
+        "section": "elevation"
+      }
     ],
     "dos": [
+      "Do dejar visibles sin animación el titular, las acciones y la cabecera de los CV: `Reveal` es solo para lo que está por debajo del pliegue.",
       "Do reservar la mostaza (#e3a82b) para una acción principal por pantalla, los subrayados de sección, el foco y los datos destacados.",
       "Do usar el ocre (#8a5d06) para texto y foco de acento dentro de `.theme-cream`.",
       "Do alternar bandas navy y crema a todo el ancho para dar ritmo.",

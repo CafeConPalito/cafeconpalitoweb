@@ -178,6 +178,7 @@ export const people: Person[] = [
           '/data/agentic_os/4.webp',
         ],
         url: 'https://github.com/CafeConPalito/AgenticOS/releases',
+        urlLabel: 'Descargar',
         github: 'https://github.com/CafeConPalito/AgenticOS',
       },
       {
@@ -214,11 +215,11 @@ export const people: Person[] = [
       },
       {
         icon: 'panels-top-left',
-        title: 'Pagina web Café con Palito',
+        title: 'Página web Café con Palito',
         subtitle: 'Web del grupo de trabajo Café con Palito.',
         date: '08/2024 - 06/2025',
         description:
-          'Una web para mostrar los proyectos y curriculums de los integrantes del grupo de trabajo Café con Palito.',
+          'Una web para mostrar los proyectos y currículums de los integrantes del grupo de trabajo Café con Palito.',
         technologies: [{ icon: 'devicon-python-plain', name: 'Reflex' }],
         image: '/data/web_cafe.webp',
         github: 'https://github.com/TerciodeMarte/Aprendiendo-Reflex-Python',
@@ -234,11 +235,11 @@ export const people: Person[] = [
       },
       {
         icon: 'book-text',
-        title: 'Repositorío sobre el CFGS DAM',
+        title: 'Repositorio sobre el CFGS DAM',
         subtitle: 'Conjunto de apuntes y ejercicios sobre el CFGS DAM.',
         date: '02/2023 - 03/2024',
         description:
-          'Repositorio publico con apuntes y ejercicios para ayudar a los alumnos del CFGS DAM.',
+          'Repositorio público con apuntes y ejercicios para ayudar a los alumnos del CFGS DAM.',
         technologies: [
           { icon: 'devicon-java-plain', name: 'Java' },
           { icon: 'devicon-mysql-original', name: 'MySQL' },
@@ -270,9 +271,9 @@ export const people: Person[] = [
     role: 'Backend Developer',
     title: 'Backend Developer | Python | FastAPI | SQL | Java | Spring Boot',
     location: 'Santander, Cantabria',
-    bio: 'Es el encargado del backend de los proyectos: desarrolla APIs REST con Python, FastAPI y Spring Boot, diseña la base de datos y despliega en Azure. Sus 17 años al frente del CBS de Canon le dan oficio organizando equipos y producción.',
+    bio: 'Es el encargado del backend de los proyectos: desarrolla APIs REST con Python, FastAPI y Spring Boot, diseña la base de datos y despliega en Azure. Sus 17 años al frente del centro de servicios (CBS) de Canon le dan oficio organizando equipos y producción.',
     about:
-      'Soy Backend Developer y llevo dos años desarrollando APIs REST escalables con Python y FastAPI, gestionando bases de datos SQL y desplegando en Azure. Me formé en Desarrollo de Aplicaciones Multiplataforma, donde también trabajé con Spring Boot. Antes fui responsable del CBS de Canon en Santander durante más de 17 años, organizando la producción y al personal para dar servicio a BSH. De esa etapa me traigo el liderazgo, la organización, la gestión de equipos y la orientación a resultados.',
+      'Soy Backend Developer y llevo dos años desarrollando APIs REST escalables con Python y FastAPI, gestionando bases de datos SQL y desplegando en Azure. Me formé en Desarrollo de Aplicaciones Multiplataforma, donde también trabajé con Spring Boot. Antes fui responsable del centro de servicios (CBS) de Canon en Santander durante más de 17 años, organizando la producción y al personal para dar servicio a BSH (Bosch-Siemens). De esa etapa me traigo el liderazgo, la organización, la gestión de equipos y la orientación a resultados.',
     social: [
       { icon: 'github', label: 'GitHub', url: 'https://github.com/Daniel-Espinosa' },
       {
@@ -317,7 +318,7 @@ export const people: Person[] = [
         title: 'Canon',
         subtitle: 'Responsable de CBS Santander',
         description:
-          'Gestión de la producción y organización del personal del CBS, dando servicio a BSH: planificación de la producción, inventarios, pedidos, mantenimiento y reparaciones.',
+          'Gestión de la producción y organización del personal del centro de servicios (CBS), dando servicio a BSH (Bosch-Siemens): planificación de la producción, inventarios, pedidos, mantenimiento y reparaciones.',
         date: '01/2007 - 03/2024',
       },
     ],
@@ -352,7 +353,8 @@ export const people: Person[] = [
         title: 'Chikara',
         subtitle: 'Trabajo de Fin de Ciclo (TFC) del CFGS DAM.',
         description:
-          'Aplicación móvil de motivación personal, con una arquitectura pensada para adaptarse a futuros dispositivos y plataformas. Desarrollada junto a Albano y Ramiro.',
+          'Aplicación móvil de motivación personal, con una arquitectura pensada para adaptarse a futuros dispositivos y plataformas.',
+        team: ['albano', 'carmen', 'ramiro'],
         date: '03/2024 - 06/2024',
         github: 'https://github.com/CafeConPalito/TFCProyectoChikara',
       },
@@ -378,7 +380,7 @@ export const people: Person[] = [
     name: 'Ramiro Gutiérrez Valverde',
     shortName: 'Ramiro Gutiérrez',
     avatar: '/img/ramiro.webp',
-    role: 'BI Analyst & UI/UX Designer',
+    role: 'Mid-level BI Analyst',
     title: 'Mid-level BI Analyst',
     location: 'Santander, Cantabria',
     bio: 'Es el encargado de la parte de Frontend de los proyectos. Se encarga de diseñar y desarrollar la interfaz de usuario. Además, aporta su experiencia en el mundo del diseño para dar brillo y esplendor a los proyectos.',
@@ -430,30 +432,6 @@ export const people: Person[] = [
         certificate: 'https://www.cic.es/',
       },
       {
-        icon: 'school',
-        title: 'IES Nueve Valles',
-        subtitle: 'Profesor sustituto de Educación Plástica',
-        description: 'Impartir clases de Educación Plástica en ESO.',
-        date: '2023',
-        certificate: 'https://www.educantabria.es/web/ies-nueve-valles',
-      },
-      {
-        icon: 'school',
-        title: 'CEIP Ramón Laza',
-        subtitle: 'Profesor de pintura para actividad extraescolar',
-        description: 'Impartir clases de pintura a niños de primaria.',
-        date: '2010 - 2021',
-        certificate: 'https://www.educantabria.es/web/ceip-ramon-laza',
-      },
-      {
-        icon: 'school',
-        title: 'IES Valle del Saja',
-        subtitle: 'Profesor de refuerzo',
-        description: 'Impartir clases de refuerzo a alumnos de ESO.',
-        date: '2008 - 2021',
-        certificate: 'https://www.iesvalledelsaja.com/',
-      },
-      {
         icon: 'apple',
         title: 'Pablo Furer Sánchez S.L.',
         subtitle: 'Dependiente en frutería',
@@ -462,9 +440,36 @@ export const people: Person[] = [
       },
       {
         icon: 'school',
-        title: 'CEIP Atalaya - CEIP San Antonio - CEIP El Salvador',
+        title: 'IES Nueve Valles',
         subtitle: 'Profesor sustituto de Educación Plástica',
         description: 'Impartir clases de Educación Plástica en ESO.',
+        date: '2023',
+        certificate: 'https://www.educantabria.es/web/ies-nueve-valles',
+        siteLabel: 'Web del centro',
+      },
+      {
+        icon: 'school',
+        title: 'CEIP Ramón Laza',
+        subtitle: 'Profesor de pintura para actividad extraescolar',
+        description: 'Impartir clases de pintura a niños de primaria.',
+        date: '2010 - 2021',
+        certificate: 'https://www.educantabria.es/web/ceip-ramon-laza',
+        siteLabel: 'Web del centro',
+      },
+      {
+        icon: 'school',
+        title: 'IES Valle del Saja',
+        subtitle: 'Profesor de refuerzo',
+        description: 'Impartir clases de refuerzo a alumnos de ESO.',
+        date: '2008 - 2021',
+        certificate: 'https://www.iesvalledelsaja.com/',
+        siteLabel: 'Web del centro',
+      },
+      {
+        icon: 'school',
+        title: 'CEIP Atalaya - CEIP San Antonio - CEIP El Salvador',
+        subtitle: 'Profesor sustituto de Educación Plástica',
+        description: 'Impartir clases de Educación Plástica en Primaria.',
         date: '2007',
       },
       {
@@ -502,12 +507,6 @@ export const people: Person[] = [
         date: '03/2024',
       },
       {
-        icon: 'school',
-        title: 'Inglés B2 y Francés A2',
-        subtitle: 'Escuela Oficial de Idiomas de Torrelavega',
-        description: 'Certificados oficiales de idiomas.',
-      },
-      {
         icon: 'camera',
         title: 'Curso de fotografía',
         subtitle: 'Centro Municipal de Formación de Torrelavega',
@@ -533,8 +532,8 @@ export const people: Person[] = [
     ],
     languages: [
       { name: 'Español', level: 'Lengua materna' },
-      { name: 'Inglés', level: 'B2' },
-      { name: 'Francés', level: 'A2' },
+      { name: 'Inglés', level: 'B2 · EOI Torrelavega' },
+      { name: 'Francés', level: 'A2 · EOI Torrelavega' },
     ],
   },
 
@@ -594,14 +593,13 @@ export const people: Person[] = [
         icon: 'users',
         title: 'Atento',
         subtitle: 'Coordinadora',
-        description: 'Coordinación del servicio de atención al cliente, con Salesforce y SAP IS-U.',
+        description: 'Coordinación del servicio de atención al cliente, con Salesforce y SAP IS-U (el módulo de SAP para compañías de suministros).',
         date: '04/2021 - 12/2024',
       },
       {
         icon: 'heart-handshake',
         title: 'Atento',
         subtitle: 'Servicio de atención al cliente',
-        description: 'Atención al cliente.',
         date: '09/2019 - 12/2024',
       },
       {
@@ -618,13 +616,13 @@ export const people: Person[] = [
         title: 'CFGS Desarrollo de Aplicaciones Web',
         subtitle: 'IES Augusto González de Linares',
         description: 'Desarrollo de aplicaciones web con JavaScript, Java, PHP, HTML5, Bootstrap y MySQL. Calificación final: 9.',
+        date: '09/2023 - 06/2025',
         certificate: 'https://www.iesaglinares.com/',
       },
       {
         icon: 'landmark',
         title: 'Universidad de Cantabria',
         subtitle: 'Estudios universitarios',
-        description: 'Formación universitaria en la Universidad de Cantabria.',
         date: '2011 - 2016',
         certificate: 'https://web.unican.es/',
       },

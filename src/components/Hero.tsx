@@ -1,23 +1,14 @@
 import { useRef } from 'react'
 import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
-import { hero, site } from '@/data/site'
-import { people } from '@/data/people'
-import { projects } from '@/data/projects'
+import { contact, hero, site } from '@/data/site'
+import { CopyEmail } from '@/components/CopyEmail'
 import { Icon } from '@/lib/icons'
+import { mailto } from '@/lib/mailto'
 import { CupSteam } from '@/components/CupSteam'
-import { HeroCoffee } from '@/components/HeroCoffee'
 import { Img } from '@/components/Img'
-import { Reveal } from '@/components/Reveal'
 import { buttonVariants } from '@/components/ui/button'
 import { isPlainClick, scrollToSection } from '@/lib/smooth-scroll'
-
-/** Cifras de la portada, sacadas de los propios datos para que no se queden viejas. */
-const STATS = [
-  { value: String(people.length), label: 'integrantes' },
-  { value: String(projects.length), label: 'proyectos' },
-  { value: '2021', label: 'desde' },
-] as const
 
 /**
  * Portada. Una sola idea y una acción, como en las webs que mejor convierten:
@@ -44,11 +35,9 @@ export function Hero() {
       ref={ref}
       className="relative isolate flex min-h-[min(100svh,64rem)] items-center overflow-x-clip pt-28 pb-20 sm:pt-32 sm:pb-24"
     >
-      {/* Fondo en movimiento: granos de café flotando (el vapor sale de la taza) */}
-      <HeroCoffee />
-
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-        <Reveal className="flex flex-col gap-7">
+        {/* Sin Reveal: el titular y la acción son lo primero que se ve y no pueden esperar a una animación */}
+        <div className="flex flex-col gap-7">
           <span className="caption text-ink-muted flex items-center gap-3">
             <span aria-hidden className="bg-accent h-px w-8" />
             {hero.kicker}
@@ -65,13 +54,11 @@ export function Hero() {
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href={`mailto:${site.email}`}
-              aria-label={`Contáctanos en ${site.email}`}
-              title={site.email}
+              href={mailto(site.email, contact.subjects.general)}
               className={buttonVariants({ variant: 'primary', size: 'lg', shape: 'pill' })}
             >
               <Icon name="mail" size={20} />
-              Contáctanos
+              {contact.label}
             </a>
             <a
               href={hero.secondaryCta.href}
@@ -89,9 +76,10 @@ export function Hero() {
               />
             </a>
           </div>
-        </Reveal>
+          <CopyEmail email={site.email} className="-mt-3" />
+        </div>
 
-        <Reveal delay={0.08} className="mb-8 pt-24 lg:mb-0 lg:pt-28">
+        <div className="pt-14 lg:pt-28">
           <div className="relative mx-auto max-w-[13rem] sm:max-w-[16rem] lg:max-w-xs">
             {/* Taza plana de fondo, desplazada: da la sensación de capa */}
             <div
@@ -118,18 +106,22 @@ export function Hero() {
                 frameClassName="border-border-strong/60 aspect-3/4 rounded-t-2xl rounded-b-[50%] border shadow-lg"
               />
             </m.div>
-
-            {/* Cifras flotando sobre la foto */}
-            <dl className="bg-bg-raised border-border absolute -bottom-8 left-1/2 z-10 flex -translate-x-1/2 divide-x divide-[var(--border)] rounded-xl border py-3 shadow-lg lg:-left-12 lg:translate-x-0">
-              {STATS.map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse items-center px-4 sm:px-5">
-                  <dt className="caption text-ink-muted">{stat.label}</dt>
-                  <dd className="text-accent-ink text-2xl leading-8 font-bold tabular-nums">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
-        </Reveal>
+
+          {/* Pie de foto: la máquina se explica en «De dónde viene el nombre» */}
+          <a
+            href="#de-donde-viene"
+            onClick={(event) => {
+              if (!isPlainClick(event)) return
+              event.preventDefault()
+              scrollToSection('de-donde-viene')
+            }}
+            className="text-ink-muted hover:text-accent-ink mt-10 lg:mt-12 flex min-h-11 items-center justify-center gap-2 rounded-sm text-center text-sm transition-colors duration-(--ccp-dur-1)"
+          >
+            {hero.imageAlt}
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
       </div>
     </section>
   )

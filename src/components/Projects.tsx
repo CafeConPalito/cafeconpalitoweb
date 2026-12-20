@@ -18,8 +18,7 @@ export function Projects() {
             number={3}
             kicker="Proyectos"
             title="En lo que hemos trabajado"
-            centered
-            className="mx-auto mb-12 max-w-2xl"
+            className="mb-12 max-w-3xl"
           />
         </Reveal>
 

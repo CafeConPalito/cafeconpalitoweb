@@ -7,10 +7,14 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/s
 import { Icon } from '@/lib/icons'
 import { isPlainClick, scrollToSection } from '@/lib/smooth-scroll'
 import { cn } from '@/lib/utils'
-import { nav, site } from '@/data/site'
+import { mailto } from '@/lib/mailto'
+import { contact, nav, site } from '@/data/site'
 
-/** En las páginas de CV solo queda el enlace de vuelta al inicio. */
-const HOME_ONLY = [{ ...nav[0], href: '/' }] as const
+/** En las páginas de CV: volver al inicio o al equipo, que es de donde se viene. */
+const CV_LINKS = [
+  { ...nav[0], href: '/' },
+  { ...nav[2], href: '/#equipo' },
+] as const
 
 /** Ancho base del indicador; se escala con transform hasta el del enlace activo. */
 const INDICATOR_BASE = 100
@@ -52,9 +56,14 @@ export function Navbar({ anchors = false }: { anchors?: boolean }) {
   // mismo booleano no vuelve a renderizar, así que el listener es barato.
   useEffect(() => {
     const hero = anchors ? document.getElementById('inicio') : null
+    // El cierre de la portada lleva su propio «Escríbenos»: mientras se ve, el del navbar se esconde
+    const closing = anchors ? document.getElementById('contacto') : null
     const onScroll = () => {
       setScrolled(window.scrollY > 8)
-      if (hero) setPastHero(window.scrollY > hero.offsetHeight - 120)
+      if (hero) {
+        const atClosing = closing ? closing.getBoundingClientRect().top < window.innerHeight * 0.85 : false
+        setPastHero(window.scrollY > hero.offsetHeight - 120 && !atClosing)
+      }
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -143,13 +152,14 @@ export function Navbar({ anchors = false }: { anchors?: boolean }) {
     setMenuOpen(false)
   }
 
-  const items = anchors ? nav : HOME_ONLY
+  const items = anchors ? nav : CV_LINKS
 
   return (
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-(--ccp-dur-2)',
-        scrolled ? 'border-border bg-bg-100/85 backdrop-blur-md' : 'border-transparent',
+        // Fondo sólido: el sistema no admite cristal (No Gradients, No Glass)
+        scrolled ? 'border-border bg-bg-100' : 'border-transparent',
       )}
     >
       {/* Sombra al despegarse: se anima su opacidad, nunca box-shadow */}
@@ -165,7 +175,7 @@ export function Navbar({ anchors = false }: { anchors?: boolean }) {
         aria-label="Principal"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
       >
-        <Link to="/" className="group flex items-center gap-3 rounded-md" aria-label={`${site.name}, ir al inicio`}>
+        <Link to="/" className="group flex min-h-11 items-center gap-3 rounded-md" aria-label={`${site.name}, ir al inicio`}>
           <img
             src={site.logoMark}
             alt=""
@@ -211,12 +221,33 @@ export function Navbar({ anchors = false }: { anchors?: boolean }) {
           ) : null}
         </ul>
 
-          <ContactCta visible={pastHero} />
+          {/* En los CV la acción principal es la de la persona: no se duplica aquí */}
+          {anchors ? <ContactCta visible={pastHero} /> : null}
         </div>
 
-        {/* Móvil */}
+        {/* Móvil: el correo a mano en cuanto se deja atrás la portada */}
+        <div className="flex items-center gap-1 lg:hidden">
+        {anchors ? (
+          <a
+            href={mailto(site.email, contact.subjects.general)}
+            aria-label={`${contact.label} a ${site.email}`}
+            aria-hidden={pastHero ? undefined : true}
+            tabIndex={pastHero ? undefined : -1}
+            className={buttonVariants({
+              variant: 'primary',
+              size: 'icon',
+              shape: 'pill',
+              className: cn(
+                'transition-[opacity,transform] duration-(--ccp-dur-3) ease-ccp motion-reduce:transition-none',
+                pastHero ? 'opacity-100' : 'pointer-events-none translate-y-1 opacity-0',
+              ),
+            })}
+          >
+            <Icon name="mail" size={18} />
+          </a>
+        ) : null}
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-          <SheetTrigger asChild className="lg:hidden">
+          <SheetTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="Abrir menú">
               <Menu className="size-5" />
             </Button>
@@ -256,15 +287,16 @@ export function Navbar({ anchors = false }: { anchors?: boolean }) {
             </ul>
             <div className="mt-auto p-4">
               <a
-                href={`mailto:${site.email}`}
+                href={mailto(site.email, contact.subjects.general)}
                 className={buttonVariants({ variant: 'primary', shape: 'pill', className: 'w-full' })}
               >
                 <Icon name="mail" size={18} />
-                Contáctanos
+                {contact.label}
               </a>
             </div>
           </SheetContent>
         </Sheet>
+        </div>
       </nav>
 
       {/* Progreso de lectura */}
@@ -285,9 +317,9 @@ export function Navbar({ anchors = false }: { anchors?: boolean }) {
 function ContactCta({ visible }: { visible: boolean }) {
   return (
     <a
-      href={`mailto:${site.email}`}
+      href={mailto(site.email, contact.subjects.general)}
       title={site.email}
-      aria-label={`Contáctanos en ${site.email}`}
+      aria-label={`${contact.label} a ${site.email}`}
       aria-hidden={visible ? undefined : true}
       tabIndex={visible ? undefined : -1}
       className={buttonVariants({
@@ -301,7 +333,7 @@ function ContactCta({ visible }: { visible: boolean }) {
       })}
     >
       <Icon name="mail" size={16} />
-      Contáctanos
+      {contact.label}
     </a>
   )
 }

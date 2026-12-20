@@ -8,6 +8,8 @@
  */
 import {
   Apple,
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Backpack,
   BookOpen,
@@ -15,9 +17,13 @@ import {
   BrainCircuit,
   Cable,
   Camera,
+  Check,
   Coffee,
+  Copy,
   Database,
+  Download,
   FileText,
+  Globe,
   GraduationCap,
   HandHelping,
   HeartHandshake,
@@ -32,6 +38,7 @@ import {
   ShieldCheck,
   Speaker,
   SquareKanban,
+  UserPlus,
   Users,
 } from 'lucide-react'
 import type { ComponentType, SVGProps } from 'react'
@@ -73,6 +80,8 @@ const Instagram = brand(
 
 const registry: Record<string, ComponentType<IconProps>> = {
   apple: Apple,
+  'arrow-left': ArrowLeft,
+  'arrow-right': ArrowRight,
   'arrow-up-right': ArrowUpRight,
   backpack: Backpack,
   'book-open': BookOpen,
@@ -80,10 +89,14 @@ const registry: Record<string, ComponentType<IconProps>> = {
   'brain-circuit': BrainCircuit,
   cable: Cable,
   camera: Camera,
+  check: Check,
   coffee: Coffee,
+  copy: Copy,
   database: Database,
+  download: Download,
   'file-text': FileText,
   github: Github,
+  globe: Globe,
   'graduation-cap': GraduationCap,
   'hand-helping': HandHelping,
   'heart-handshake': HeartHandshake,
@@ -100,6 +113,7 @@ const registry: Record<string, ComponentType<IconProps>> = {
   'shield-check': ShieldCheck,
   speaker: Speaker,
   'square-kanban': SquareKanban,
+  'user-plus': UserPlus,
   users: Users,
 }
 

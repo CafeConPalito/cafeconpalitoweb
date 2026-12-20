@@ -31,11 +31,29 @@ typography:
     fontWeight: 700
     lineHeight: "84px"
     letterSpacing: "-1.5px"
+  display-tablet:
+    fontFamily: "Ubuntu, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "64px"
+    fontWeight: 700
+    lineHeight: "68px"
+    letterSpacing: "-1px"
+  display-mobile:
+    fontFamily: "Ubuntu, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "44px"
+    fontWeight: 700
+    lineHeight: "48px"
+    letterSpacing: "-1px"
   headline:
     fontFamily: "Ubuntu, ui-sans-serif, system-ui, sans-serif"
     fontSize: "48px"
     fontWeight: 700
     lineHeight: "56px"
+    letterSpacing: "-0.5px"
+  headline-mobile:
+    fontFamily: "Ubuntu, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 700
+    lineHeight: "40px"
     letterSpacing: "-0.5px"
   title:
     fontFamily: "Ubuntu, ui-sans-serif, system-ui, sans-serif"
@@ -159,8 +177,8 @@ La paleta tiene tres colores de marca: navy de noche, crema de taza y mostaza de
 **Mono:** Ubuntu Mono, para fragmentos técnicos.
 
 ### Hierarchy
-- **Display** (700, 44 → 64 → 80px, interlineado 48/68/84px, tracking −1px → −1.5px): solo para el titular de la portada.
-- **Headline** (700, 32px/40px en móvil y 48px/56px desde `sm`, tracking −0.5px): titulares de sección (`h2`).
+- **Display** (700, 44 → 64 → 80px, interlineado 48/68/84px, tracking −1px → −1.5px): el titular de la portada y el «404».
+- **Headline** (700, 32px/40px en móvil y 48px/56px desde `sm`, tracking −0.5px): titulares de sección (`h2`), el nombre en los CV y el cierre de la portada.
 - **Title** (700, 28px/36px): nombres de proyecto y subtítulos dentro de una sección.
 - **Lead** (300, 18–20px, interlineado relajado, máximo ~42rem): entradillas en `ink-muted`.
 - **Body** (400 o 300, 16px, interlineado 1.625): texto corrido.
@@ -224,12 +242,24 @@ Son píldoras pequeñas de 20px de alto, con 4px de radio, texto de 12px en peso
 ### Navigation
 Barra fija de 64px con el logo (que gira −6° al pasar el ratón), los enlaces de sección y un indicador mostaza de 2px que se desliza bajo la sección activa. En móvil se convierte en un sheet lateral de 288px con los enlaces en filas de 48px y la acción primaria abajo.
 
+### Contacto
+- **Un solo verbo:** «Escríbenos» en toda la web; los asuntos van rellenos según lo que se busca (proyecto, sumarse, pedir un CV).
+- **Copiar dirección:** junto a cada acción de correo importante aparece la dirección en texto, seleccionable, con un botón «Copiar dirección» que confirma con «Dirección copiada» (también para lectores de pantalla). Es la salida cuando `mailto:` no abre nada.
+- **Cierre de la portada** (`#contacto`): banda crema tras los agradecimientos con «Escríbenos» (primario) y «Quiero sumarme» (secundario). Mientras se ve, el navbar esconde su botón mostaza.
+
+### CV
+- **Acción principal:** «Descargar CV (PDF)» en mostaza. Si falta el PDF, pasa a «Pide el CV de <Nombre>» hacia el correo del grupo. «Escríbeme» es secundario.
+- **Cierre del CV:** superficie con «¿Te encaja <Nombre>?», las mismas acciones y, debajo, tarjetas de CV anterior y siguiente más «Ver todo el equipo».
+- **Tecnologías:** a partir de 9 se agrupan por área (Lenguajes, Backend, IA, Frontend y móvil, Datos, Infraestructura) con etiqueta `caption` a la izquierda.
+- **Línea de tiempo:** los puestos seguidos en la misma entidad comparten tarjeta. El enlace a la entidad dice «Web de la empresa» o «Web del centro», con icono de globo; el escudo queda reservado a certificados.
+
 ### Media
 Las imágenes cargan sobre un skeleton (`bg-300` con un brillo de 1,4 s) y entran con un fundido de 320ms. Las capturas de proyecto van en 16:9.
 
 ## Do's and Don'ts
 
 ### Do:
+- **Do** dejar visibles sin animación el titular, las acciones y la cabecera de los CV: `Reveal` es solo para lo que está por debajo del pliegue.
 - **Do** reservar la mostaza (#e3a82b) para una acción principal por pantalla, los subrayados de sección, el foco y los datos destacados.
 - **Do** usar el ocre (#8a5d06) para texto y foco de acento dentro de `.theme-cream`.
 - **Do** alternar bandas navy y crema a todo el ancho para dar ritmo.

@@ -16,7 +16,7 @@ export function TeacherList() {
     <div className="flex flex-col gap-10">
       {BY_YEAR.map(({ year, subjects: list }) => (
         <div key={year} className="flex flex-col gap-4">
-          <h3 className="caption text-ink-muted text-center">{year}.º curso · CFGS DAM</h3>
+          <h3 className="caption text-ink-muted">{year}.º curso · CFGS DAM</h3>
 
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((subject) => (
@@ -35,7 +35,7 @@ export function TeacherList() {
                           target="_blank"
                           rel="noreferrer noopener"
                           aria-label={`${teacher.name} en LinkedIn`}
-                          className="hover:text-accent-ink -m-1.5 shrink-0 rounded-sm p-1.5 transition-colors duration-(--ccp-dur-1)"
+                          className="hover:text-accent-ink -m-3.5 shrink-0 rounded-sm p-3.5 transition-colors duration-(--ccp-dur-1)"
                         >
                           <Icon name="linkedin" size={16} />
                         </a>

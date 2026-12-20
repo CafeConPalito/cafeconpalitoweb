@@ -52,9 +52,9 @@ export function Team() {
         ))}
       </ul>
 
-      {/* De dónde viene el nombre: antes llenaba la portada */}
+      {/* De dónde viene el nombre: antes llenaba la portada. El pie de foto del hero salta aquí */}
       <Reveal className="mt-20">
-        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
+        <div id="de-donde-viene" tabIndex={-1} className="scroll-mt-28 outline-none grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
           <div className="flex flex-col gap-4">
             <h3 className="text-[28px] leading-9 font-bold">{origin.title}</h3>
             <p className="text-ink-muted leading-relaxed font-light">
@@ -69,13 +69,16 @@ export function Team() {
               </a>
               {origin.after}
             </p>
-            <p className="text-ink-muted leading-relaxed font-light">{origin.closing}</p>
           </div>
 
-          <blockquote className="surface relative p-8 text-lg leading-relaxed shadow-md">
-            <Icon name="coffee" size={28} className="text-accent-ink mb-4" />
-            {origin.anecdote}
-          </blockquote>
+          {/* La anécdota y luego el desenlace: el nombre se entiende cuando ya conoces la broma */}
+          <div className="flex flex-col gap-5">
+            <blockquote className="surface relative p-8 text-lg leading-relaxed shadow-md">
+              <Icon name="coffee" size={28} className="text-accent-ink mb-4" />
+              {origin.anecdote}
+            </blockquote>
+            <p className="text-ink-muted max-w-prose leading-relaxed font-light">{origin.closing}</p>
+          </div>
         </div>
       </Reveal>
     </section>
@@ -97,7 +100,13 @@ function desktopColumns(count: number): 3 | 4 {
  */
 function PersonCard({ person, eager }: { person: Person; eager: boolean }) {
   return (
-    <article className="lift-card surface group flex h-full flex-col overflow-hidden">
+    <article
+      className={cn(
+        'surface group flex h-full flex-col overflow-hidden',
+        // Solo la tarjeta con CV se comporta como enlace; la otra es una ficha quieta
+        person.hasPage ? 'lift-card' : 'bg-bg-100',
+      )}
+    >
       <Img
         src={person.avatar}
         alt=""
@@ -117,6 +126,7 @@ function PersonCard({ person, eager }: { person: Person; eager: boolean }) {
                 className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-[inherit] after:content-['']"
               >
                 {person.shortName}
+                <span className="sr-only"> — ver su CV</span>
               </Link>
             ) : (
               person.shortName
@@ -126,27 +136,37 @@ function PersonCard({ person, eager }: { person: Person; eager: boolean }) {
         </div>
 
         {/* Sin recorte: la rejilla iguala la altura de las tarjetas de cada fila */}
-        <p className="text-ink-muted hidden text-sm leading-relaxed font-light sm:block">{person.bio}</p>
+        <p
+          className={cn(
+            'text-ink-muted hidden text-sm leading-relaxed font-light',
+            // Con CV, la tarjeta resume: el texto completo está a un clic
+            person.hasPage ? 'sm:line-clamp-4' : 'sm:block',
+          )}
+        >
+          {person.bio}
+        </p>
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <div className="relative z-10 flex gap-1">
-            {person.social.map((social) => (
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2">
+          {/* En móvil la tarjeta es estrecha: quien tiene CV lleva sus redes allí */}
+          <div className={cn('relative z-10 -ml-2', person.hasPage ? 'hidden sm:flex' : 'flex')}>
+            {person.social.filter((social) => social.icon !== 'instagram').map((social) => (
               <a
                 key={social.url}
                 href={social.url}
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={`${person.shortName} en ${social.label}`}
-                className="text-ink-muted hover:text-accent-ink hover:bg-bg-300 grid size-9 place-items-center rounded-full transition-colors duration-(--ccp-dur-1)"
+                className="text-ink-muted hover:text-accent-ink hover:bg-bg-300 grid size-11 place-items-center rounded-full transition-colors duration-(--ccp-dur-1)"
               >
                 <Icon name={social.icon} size={17} />
               </a>
             ))}
           </div>
 
+          {person.hasPage ? null : <span className="text-ink-muted text-sm">CV próximamente</span>}
           {person.hasPage ? (
-            <span aria-hidden className="text-accent-ink flex items-center gap-1 text-sm font-medium">
-              <span className="hidden sm:inline">CV</span>
+            <span aria-hidden className="text-accent-ink flex items-center gap-1 text-sm font-medium whitespace-nowrap">
+              Ver CV
               <ArrowRight className="size-4 transition-transform duration-(--ccp-dur-1) group-hover:translate-x-0.5" />
             </span>
           ) : null}

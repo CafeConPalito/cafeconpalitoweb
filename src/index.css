@@ -447,3 +447,57 @@
         transform: translateX(100%);
     }
 }
+
+/*
+ * Impresión: un CV impreso sale como documento, no como pantalla. Fondo
+ * blanco, tinta navy, sin cabecera, pie, fondo decorativo ni botones. Lo que
+ * aún no había entrado con su animación (opacity 0 en línea) se muestra.
+ */
+@media print {
+    :root,
+    .dark,
+    .theme-cream {
+        color-scheme: light;
+        --bg-100: #ffffff;
+        --bg-200: #ffffff;
+        --bg-300: #f3f4f7;
+        --bg-raised: #ffffff;
+        --border: #cfd4de;
+        --border-strong: #8d97ab;
+        --ink: #142545;
+        --ink-muted: #3b4660;
+        --accent-ink: #8a5d06;
+        --ccp-shadow-xs: none;
+        --ccp-shadow-sm: none;
+        --ccp-shadow-md: none;
+    }
+
+    @page {
+        margin: 16mm;
+    }
+
+    body {
+        background: #ffffff;
+        color: #142545;
+    }
+
+    header.fixed,
+    footer,
+    [data-backdrop] {
+        display: none !important;
+    }
+
+    [style*='opacity'] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    main {
+        padding-top: 0 !important;
+    }
+
+    article,
+    li {
+        break-inside: avoid;
+    }
+}

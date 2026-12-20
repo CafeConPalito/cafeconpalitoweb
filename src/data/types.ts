@@ -22,10 +22,17 @@ export type InfoItem = {
   icon: string
   title: string
   subtitle: string
-  description: string
+  /** Opcional: mejor sin descripción que una que repite el título. */
+  description?: string
   date?: string
-  /** URL de la entidad que lo acredita. */
+  /** Web de la entidad (empresa, centro...). Se muestra como «Web de la empresa», «Web del centro»... */
   certificate?: string
+  /** Texto del enlace a esa web si no vale el de la sección («Web del centro» en un colegio dentro de Experiencia). */
+  siteLabel?: string
+  /** Texto del enlace `url` si no es una web que se visita («Descargar»). */
+  urlLabel?: string
+  /** Compañeros del grupo que participaron (slugs de `people.ts`); se enlazan a su CV. */
+  team?: string[]
   technologies?: Technology[]
   image?: string
   /** Varias imágenes: se muestran en un carrusel que pasa solo. Tiene prioridad sobre `image`. */
@@ -79,6 +86,8 @@ export type Project = {
   /** Varias imágenes: carrusel que pasa solo. Tiene prioridad sobre `image`. */
   images?: string[]
   github: string
+  /** Quiénes participaron (slugs de `people.ts`); se enlazan a su CV. */
+  team: string[]
   /** Competencias transversales que dejó el proyecto. */
   lessons: string[]
   /** Tecnologías empleadas. */

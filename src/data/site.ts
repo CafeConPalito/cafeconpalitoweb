@@ -26,9 +26,9 @@ export const githubOrg = 'https://github.com/CafeConPalito'
  * no un servicio que se vende. La historia del nombre vive en `team.origin`.
  */
 export const hero = {
-  kicker: 'Grupo de estudio · CFGS DAM',
+  kicker: 'Grupo de estudio de programación · Santander',
   title: 'Aprendemos programando, juntos.',
-  lead: 'Somos un grupo de desarrolladores que nos formamos y crecemos en equipo. Y si tu proyecto necesita una mano con el desarrollo, nos la puedes pedir.',
+  lead: 'Somos un grupo de estudio de programación: nos formamos y crecemos en equipo. Y si tu proyecto necesita una mano con el desarrollo, nos la puedes pedir.',
   secondaryCta: { label: 'Conoce al equipo', href: '#equipo' },
   image: '/maquina.webp',
   imageAlt: 'La máquina de café que nunca daba palitos',
@@ -64,6 +64,43 @@ export const services = {
   techTitle: 'Tecnologías con las que trabajamos',
 } as const
 
+/**
+ * Contacto. Un solo verbo en toda la web («Escríbenos») y asuntos ya
+ * rellenos según lo que busque quien escribe.
+ */
+export const contact = {
+  label: 'Escríbenos',
+  copyLabel: 'Copiar dirección',
+  copiedLabel: 'Dirección copiada',
+  copyFailedLabel: 'No se ha podido copiar: la dirección ya está seleccionada, pulsa Ctrl+C (o mantén pulsado en el móvil).',
+  subjects: {
+    /** Para los botones que hablan a todo el mundo. */
+    general: 'Hola, Café Con Palito',
+    project: 'Tengo un proyecto',
+    join: 'Quiero sumarme',
+    /** El nombre de la persona se añade detrás. */
+    cvRequest: 'Me gustaría recibir el CV de',
+  },
+} as const
+
+/** Llamada para sumarse al grupo: el público que quiere aprender con nosotros. */
+export const join = {
+  title: '¿Quieres aprender con nosotros?',
+  body: 'Hay sitio para quien quiera sumarse: estudiamos juntos, hacemos proyectos y revisamos el código entre todos.',
+  cta: 'Quiero sumarme',
+} as const
+
+/** Cierre de la portada: tras los agradecimientos, una última mano tendida. */
+export const closing = {
+  title: '¿Hablamos?',
+  body: 'Tanto si tienes un proyecto que necesita una mano como si quieres aprender con nosotros, escríbenos.',
+  /** Caminos según quién llega: cada uno con su destino. */
+  routes: {
+    join: { title: '¿Quieres aprender con nosotros?', cta: 'Quiero sumarme' },
+    recruit: { title: '¿Buscas perfiles?', body: 'Cada integrante tiene su currículum en la web.', cta: 'Ver los currículums' },
+  },
+} as const
+
 /** Llamada a colaborar: cierra la sección «Qué hacemos» y el pie. */
 export const collaboration = {
   title: '¿Tienes un proyecto en mente?',
@@ -87,7 +124,7 @@ export const team = {
     link: { label: 'IES Augusto González de Linares', url: 'https://www.iesaglinares.com/' },
     after: '.',
     anecdote:
-      'En nuestro tiempo libre nos juntábamos para tomar un café y hablar sobre las clases, nuestra broma era que el día que la máquina de café diera palitos, sería un día especial. Ya que esta nunca daba palitos.',
+      'En nuestro tiempo libre nos juntábamos para tomar un café y hablar sobre las clases, nuestra broma era que el día que la máquina de café diera palitos, sería un día especial, porque nunca los daba.',
     closing:
       'En cuanto tuvimos la oportunidad de crear un proyecto en común, decidimos que nuestro nombre de equipo sería Café con Palito, para invocar a la fortuna.',
   },
@@ -95,7 +132,7 @@ export const team = {
 
 export const appreciation = {
   kicker: 'Agradecimientos',
-  title: '¡¡¡ GRACIAS !!!',
+  title: '¡Gracias!',
   intro: [
     'Este espacio es para agradecer a todos los profesores y compañeros que nos han acompañado en nuestro camino. Sin vuestro apoyo, no podríamos haber llegado tan lejos.',
     'Muchas gracias a todos los profesores por la infinita paciencia, ya sabemos que no es fácil lidiar con nosotros, pero gracias a vosotros hemos aprendido mucho y hemos crecido como personas y como profesionales.',
